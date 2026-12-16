@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="Ugeen Service Portal" />
+
+  <link rel="shortcut icon" href="images/favicon.png" />
+  <title>Ugeen IPTV | استعادة كلمة المرور</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    .d-none { display: none !important; }
+    .auth-overlay.d-none { display: none !important; pointer-events: none !important; }
+    body.pg-auth { margin: 0; font-family: Tahoma, Arial, sans-serif; color: #eef3ff; direction: rtl; text-align: right; }
+    .nk-split-page { display: flex; min-height: 100vh; width: 100%; }
+    .nk-auth-container { flex: 0 0 50%; max-width: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 10; }
+    .auth-side { flex: 1; min-height: 100vh; }
+    .form-label-group { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .form-control-wrap { position: relative; }
+    .ni-alert-circle:before { content: "\f06a"; font-family: "Font Awesome 5 Free"; font-weight: 900; font-style: normal; }
+    .ni-loader:before { content: "\f110"; font-family: "Font Awesome 5 Free"; font-weight: 900; font-style: normal; }
+    .ni-info:before { content: "\f05a"; font-family: "Font Awesome 5 Free"; font-weight: 900; font-style: normal; }
+    .spin { animation: ugeenSpin 1s linear infinite; display: inline-block; }
+    @keyframes ugeenSpin { to { transform: rotate(360deg); } }
+    @media (max-width: 991.98px) {
+      .nk-split-page { flex-direction: column; }
+      .nk-auth-container, .auth-side { flex: 0 0 auto; max-width: 100%; width: 100%; }
+    }
+    .ugeen-recaptcha-wrap { display: flex; justify-content: center; margin: 14px 0 18px; }
+  </style>
+
+  <style>
+    .auth-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(31, 43, 58, 0.2);
+      z-index: 900;
+      animation: overlay-fade-in 0.4s ease 1;
+    }
+
+    .dark-mode .auth-overlay {
+      background: rgba(7, 10, 15, 0.75) !important;
+    }
+
+    body.pg-auth {
+      background:
+        radial-gradient(circle at top right, rgba(123, 97, 255, 0.18), transparent 32%),
+        radial-gradient(circle at bottom left, rgba(0, 208, 255, 0.12), transparent 28%),
+        linear-gradient(135deg, #060a19 0%, #08112a 55%, #07101f 100%);
+      min-height: 100vh;
+    }
+
+    .pg-auth .nk-content,
+    .pg-auth .nk-split,
+    .pg-auth .nk-split-page {
+      min-height: 100vh;
+    }
+
+    .pg-auth .nk-auth-container {
+      background: transparent !important;
+      padding: 42px 28px;
+      position: relative;
+    }
+
+    .pg-auth .nk-auth-body {
+      width: 100%;
+      max-width: 560px;
+      margin: auto;
+      padding: 40px 36px 34px;
+      border-radius: 30px;
+      border: 1px solid rgba(103, 132, 255, 0.35);
+      background: linear-gradient(180deg, rgba(5, 14, 39, 0.95), rgba(6, 12, 30, 0.88));
+      box-shadow: 0 20px 60px rgba(2, 8, 20, 0.45), 0 0 0 1px rgba(0, 202, 255, 0.06) inset;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .pg-auth .nk-block-title {
+      font-size: clamp(1.35rem, 2.05vw, 2.18rem);
+      line-height: 1.1;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .pg-auth .nk-block-head {
+      margin-bottom: 1.65rem;
+    }
+
+    .pg-auth .alert-fill.alert-danger {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 82, 122, 0.4);
+      background: rgba(70, 9, 28, 0.9);
+      color: #fff2f5;
+      padding: 14px 16px;
+    }
+
+    .pg-auth .alert-dim.alert-success {
+      border-radius: 16px;
+      border: 1px solid rgba(30,224,172,0.35);
+      background: linear-gradient(135deg, rgba(30,224,172,0.18), rgba(72,187,255,0.14)) !important;
+      color: #e8fff8 !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+      padding: 14px 16px;
+    }
+
+    .pg-auth .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .pg-auth .form-label-group {
+      margin-bottom: 0.7rem;
+    }
+
+    .pg-auth .form-label {
+      font-size: .92rem;
+      font-weight: 800;
+      color: #f5f8ff;
+      margin-bottom: 0;
+    }
+
+    .pg-auth .form-control.form-control-lg {
+      height: 52px;
+      border-radius: 16px;
+      border: 1px solid rgba(93, 128, 255, 0.35);
+      background: rgba(6, 13, 32, 0.88);
+      color: #ffffff;
+      font-size: .9rem;
+      padding: 0.78rem 1rem;
+      box-shadow: inset 0 0 0 1px rgba(116, 163, 255, 0.04);
+    }
+
+    .pg-auth .form-control.form-control-lg::placeholder {
+      color: rgba(220, 228, 255, 0.68);
+    }
+
+    .pg-auth .form-control:focus {
+      color: #fff;
+      border-color: rgba(103, 176, 255, 0.88);
+      background: rgba(6, 14, 34, 0.96);
+      box-shadow: 0 0 0 0.18rem rgba(80, 142, 255, 0.12);
+    }
+
+    .pg-auth .btn-forgot {
+      height: 54px;
+      border: 0;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #46a0ff 0%, #7488ff 52%, #b64cff 100%);
+      color: #ffffff;
+      font-size: .94rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      box-shadow: 0 16px 40px rgba(91, 109, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .pg-auth .btn-forgot:hover,
+    .pg-auth .btn-forgot:focus {
+      color: #fff;
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 20px 44px rgba(91, 109, 255, 0.34), inset 0 1px 0 rgba(255,255,255,.24);
+    }
+
+    .pg-auth .btn-forgot:disabled {
+      opacity: .72;
+      cursor: not-allowed;
+      filter: grayscale(.15);
+    }
+
+    .pg-auth .security-note {
+      font-size: 10px;
+      color: #9fb0d5;
+      margin-top: 12px;
+      display: block;
+      text-align: center;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .pg-auth .text-center.mt-5 {
+      margin-top: 1.8rem !important;
+      font-size: .96rem;
+      color: #dfe8ff;
+    }
+
+    .pg-auth .text-center.mt-5 a {
+      color: #69a4ff;
+      font-weight: 800;
+    }
+
+    .pg-auth .auth-side {
+      position: relative;
+      overflow: hidden;
+      background-color: #08122d !important;
+      background-image: linear-gradient(0deg, rgba(8, 18, 45, 0.22), rgba(8, 18, 45, 0.22)), url('images/bg-signin.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      border-left: 1px solid rgba(106, 137, 255, 0.18);
+    }
+
+    .pg-auth .auth-side::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 15, 36, 0.02), rgba(6, 10, 24, 0.1));
+      pointer-events: none;
+    }
+
+    .pg-auth .slider-wrap,
+    .pg-auth .slider-init,
+    .pg-auth .slider-item,
+    .pg-auth .nk-feature {
+      height: 100%;
+    }
+
+    .pg-auth .slider-wrap {
+      max-width: none !important;
+      width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .pg-auth .nk-feature {
+      display: block;
+      min-height: 100%;
+    }
+
+    .pg-auth .nk-feature-img,
+    .pg-auth .nk-feature-content {
+      display: none !important;
+    }
+
+    .pg-auth .slider-init .slick-dots {
+      display: none !important;
+    }
+
+    .pg-auth .toggle.btn-white {
+      background: rgba(8, 18, 45, 0.85);
+      color: #fff;
+      border: 1px solid rgba(125, 141, 255, 0.35);
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+
+    /* UGEEN forgot phone hero with players - final mobile layout */
+    @media (max-width: 575.98px) {
+      html,
+      body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        background:
+          radial-gradient(circle at 30% 0%, rgba(99,102,241,.22), transparent 35%),
+          radial-gradient(circle at 100% 35%, rgba(34,211,238,.10), transparent 30%),
+          linear-gradient(180deg, #060b1d 0%, #081126 55%, #050916 100%) !important;
+      }
+
+      .pg-auth .nk-split,
+      .pg-auth .nk-split-page {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 100vh !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+      }
+
+      .pg-auth .nk-split-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
+      }
+
+      .pg-auth .auth-side,
+      .pg-auth .toggle-slide,
+      .pg-auth .toggle-slide-right,
+      .pg-auth [data-content="athPromo"] {
+        display: block !important;
+        position: relative !important;
+        order: -1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 230px !important;
+        min-height: 230px !important;
+        max-height: 230px !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        right: auto !important;
+        left: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+        background-position: center top !important;
+        background-size: cover !important;
+        border-bottom: 1px solid rgba(106, 137, 255, 0.18) !important;
+      }
+
+      .pg-auth .auth-side::before {
+        background: linear-gradient(180deg, rgba(6,12,28,0.18) 0%, rgba(6,12,28,0.38) 58%, rgba(5,9,22,0.88) 100%) !important;
+      }
+
+      .pg-auth .slider-wrap,
+      .pg-auth .slider-init,
+      .pg-auth .slider-item,
+      .pg-auth .nk-feature {
+        height: 100% !important;
+        position: relative !important;
+      }
+
+      .pg-auth .nk-feature-content {
+        display: block !important;
+        position: absolute !important;
+        right: 0 !important;
+        left: 0 !important;
+        bottom: 16px !important;
+        z-index: 2 !important;
+        text-align: center !important;
+        padding: 0 18px !important;
+      }
+
+      .pg-auth .nk-feature-content h4 {
+        margin: 0 0 4px !important;
+        font-size: 1.02rem !important;
+        font-weight: 800 !important;
+        color: #ffffff !important;
+      }
+
+      .pg-auth .nk-feature-content p {
+        margin: 0 !important;
+        font-size: 0.84rem !important;
+        line-height: 1.5 !important;
+        color: rgba(240, 246, 255, 0.92) !important;
+      }
+
+      .pg-auth .nk-feature-img {
+        display: none !important;
+      }
+
+      .pg-auth .absolute-top-right {
+        display: none !important;
+      }
+
+      .pg-auth .nk-auth-container {
+        position: relative !important;
+        z-index: 3 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 0 10px 80px !important;
+        margin-top: -26px !important;
+        background: transparent !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+      }
+
+      .pg-auth .nk-auth-body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 20px 13px 18px !important;
+        border-radius: 20px !important;
+        background: linear-gradient(180deg, rgba(5,14,39,.965), rgba(6,12,30,.95)) !important;
+      }
+
+      .pg-auth .nk-block-head {
+        margin-bottom: 14px !important;
+      }
+
+      .pg-auth .nk-block-title {
+        font-size: 1.12rem !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+        letter-spacing: 0 !important;
+      }
+
+      .pg-auth .alert-fill.alert-danger,
+      .pg-auth .alert-dim.alert-success {
+        padding: 10px 11px !important;
+        margin-bottom: 12px !important;
+        border-radius: 14px !important;
+        font-size: .78rem !important;
+        line-height: 1.55 !important;
+      }
+
+      .pg-auth #forgot {
+        margin-top: 12px !important;
+      }
+
+      .pg-auth .form-group {
+        margin-bottom: 13px !important;
+      }
+
+      .pg-auth .form-label-group {
+        margin-bottom: 6px !important;
+      }
+
+      .pg-auth .form-label {
+        font-size: .76rem !important;
+        line-height: 1.35 !important;
+      }
+
+      .pg-auth .form-control.form-control-lg {
+        width: 100% !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        border-radius: 13px !important;
+        font-size: .86rem !important;
+        padding: .65rem .9rem !important;
+      }
+
+      .pg-auth .btn-forgot {
+        width: 100% !important;
+        height: 47px !important;
+        min-height: 47px !important;
+        border-radius: 14px !important;
+        font-size: .82rem !important;
+      }
+
+      .pg-auth .security-note {
+        font-size: .66rem !important;
+        line-height: 1.55 !important;
+        margin-top: 9px !important;
+      }
+
+      .pg-auth .text-center.mt-5 {
+        margin-top: 16px !important;
+        font-size: .84rem !important;
+        line-height: 1.6 !important;
+      }
+
+      .pg-auth .grecaptcha-badge {
+        transform: scale(.62) !important;
+        transform-origin: bottom right !important;
+      }
+    }
+  </style>
+
+
+  <style>
+    /* UGEEN forgot smaller text refinement */
+    .pg-auth .nk-block-title {
+      font-size: clamp(1.35rem, 2.05vw, 2.18rem) !important;
+    }
+    .pg-auth .form-label {
+      font-size: .92rem !important;
+    }
+    .pg-auth .form-control.form-control-lg {
+      font-size: .9rem !important;
+    }
+    .pg-auth .btn-forgot {
+      font-size: .94rem !important;
+    }
+    .pg-auth .security-note {
+      font-size: 10px !important;
+    }
+    .pg-auth .text-center.mt-5 {
+      font-size: .96rem !important;
+    }
+
+    @media (max-width: 575.98px) {
+      .pg-auth .nk-block-title {
+        font-size: 1.12rem !important;
+      }
+      .pg-auth .form-label {
+        font-size: .78rem !important;
+      }
+      .pg-auth .form-control.form-control-lg {
+        font-size: .78rem !important;
+      }
+      .pg-auth .btn-forgot {
+        font-size: .82rem !important;
+      }
+      .pg-auth .security-note {
+        font-size: .66rem !important;
+      }
+      .pg-auth .text-center.mt-5 {
+        font-size: .76rem !important;
+      }
+    }
+  </style>
+
+
+  <style>
+    /* UGEEN forgot title + mobile spacing refinement */
+    .pg-auth .nk-block-title {
+      font-size: clamp(1.12rem, 1.7vw, 1.75rem) !important;
+      line-height: 1.25 !important;
+      letter-spacing: 0 !important;
+    }
+
+    @media (max-width: 575.98px) {
+      .pg-auth .nk-auth-container {
+        margin-top: 12px !important;
+        padding-top: 0 !important;
+      }
+
+      .pg-auth .nk-auth-body {
+        margin-top: 0 !important;
+      }
+
+      .pg-auth .nk-block-title {
+        font-size: .98rem !important;
+        line-height: 1.35 !important;
+      }
+
+      .pg-auth .nk-block-head {
+        margin-bottom: 10px !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="nk-body bg-white npc-default dark-mode has-rtl pg-auth" theme="dark" dir="rtl">
+  <div class="nk-app-root">
+    <div class="nk-main ">
+      <div class="nk-wrap nk-wrap-nosidebar">
+        <div class="nk-content ">
+          <div class="nk-split nk-split-page nk-split-md">
+            <div class="nk-split-content nk-block-area nk-block-area-column nk-auth-container bg-white">
+              <div class="absolute-top-right d-lg-none p-3 p-sm-5"><a href="forgot.html#"
+                  class="toggle btn-white btn btn-icon btn-light" data-target="athPromo"><em
+                    class="icon ni ni-info"></em></a></div>
+              <div class="nk-block nk-block-middle nk-auth-body">
+                <div class="nk-block-head">
+                  <div class="nk-block-head-content">
+                    <h5 class="nk-block-title">استعادة كلمة المرور</h5>
+                  </div>
+                </div>
+                
+                <div class="alert alert-fill alert-danger alert-icon fs-14px d-none">
+                  <em class="icon ni ni-alert-circle"></em> <span class="error-message"></span>
+                </div>
+                <div class="alert alert-dim alert-success alert-icon fs-14px d-none">
+                  <em class="icon ni ni-check-circle"></em> 
+                  <span class="success-message">تم إرسال رابط الاستعادة إلى بريدك الإلكتروني. يرجى التحقق من صندوق الوارد.</span>
+                </div>
+
+                <form id="forgot" action="forgot.html#" class="form-validate is-alter mt-4" autocomplete="off">
+                  <div class="form-group">
+                    <div class="form-label-group">
+                      <label class="form-label" for="email">البريد الإلكتروني</label>
+                    </div>
+                    <div class="form-control-wrap">
+                      <input autocomplete="off" type="email" class="form-control form-control-lg" required id="email" placeholder="example@email.com">
+                    </div>
+                  </div>
+                  
+                  <input type="hidden" id="recaptcha" value="">
+                  <div class="ugeen-recaptcha-wrap">
+                    <div class="g-recaptcha" data-sitekey="6Lc5Z0kuAAAAAKhiieDcVNRGD2lRLprudOfP4OZN" data-theme="dark"></div>
+                  </div>
+                  
+                  <div class="form-group pt-1">
+                    <button id="submit-btn" type="submit" class="btn btn-lg btn-primary btn-block btn-forgot" disabled>جاري التهيئة...</button>
+                    <span class="security-note">* يجري الآن التحقق الأمني لحماية حسابك قبل إرسال رابط الاستعادة.</span>
+                  </div>
+                </form>
+
+                <div class="text-center mt-5">
+                  <span class="fw-500">ليس لديك حساب؟ <a href="signup.html">أنشئ حسابًا</a></span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="nk-split-content nk-split-stretch bg-lighter d-flex toggle-break-lg toggle-slide toggle-slide-right auth-side"
+              data-content="athPromo" data-toggle-screen="lg" data-toggle-overlay="true">
+              <div class="slider-wrap w-100 w-max-550px p-3 p-sm-5 m-auto">
+                <div class="slider-init" data-slick='{"dots":true, "arrows":false}'>
+                  <div class="slider-item">
+                    <div class="nk-feature nk-feature-center">
+                      <div class="nk-feature-img"><img class="round" src="images/footer-logo.png" alt=""></div>
+                      <div class="nk-feature-content py-4 p-sm-5">
+                        <h4>Ugeen IPTV</h4>
+                        <p>شاهد ما تحب، أينما كنت، مجانًا.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="auth-overlay d-none" data-target="athPromo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/jquery-2.2.4.min.js"></script>
+  <script src="assets/js/popper.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-auth.js"></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script>
+    function validate(event) {
+      event.preventDefault();
+      var token = (typeof grecaptcha !== 'undefined') ? grecaptcha.getResponse() : '';
+      if (!token) {
+        $('.alert-danger').removeClass('d-none');
+        $('.error-message').text('يرجى تأكيد أنك لست برنامج روبوت أولاً.');
+        return;
+      }
+      $('#recaptcha').val(token);
+      $('#forgot').submit();
+    }
+    function onload() {
+      var element = document.getElementById('submit');
+      if (element) element.onclick = validate;
+    }
+    onload();
+
+    $('document').ready(function () {
+      $('#forgot').submit(async function (event) {
+        event.preventDefault();
+        $('.alert-danger').addClass('d-none');
+        $('.error-message').text('');
+
+        var email = ($('#email').val() || '').trim().toLowerCase();
+        if (!email) return;
+
+        $('.btn-forgot').prop('disabled', true).html('<em class="icon ni ni-loader spin"></em>');
+        try {
+          var res = await window.ugeenSupabase.auth.resetPasswordForEmail(email, {
+            redirectTo: 'https://ugeen.net/signin.html'
+          });
+          if (res.error) {
+            $('.alert-danger').removeClass('d-none');
+            $('.error-message').text(res.error.message || 'تعذر إرسال رابط الاستعادة.');
+            $('.btn-forgot').prop('disabled', false).html('إرسال');
+            if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
+            return;
+          }
+          $('#forgot').before('<div class="alert mb-3" style="border-radius:16px;border:1px solid rgba(30,224,172,0.4);background:rgba(16,185,129,0.16);color:#d1fae5;padding:14px 16px;font-weight:700;">تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.</div>');
+          $('#forgot').addClass('d-none');
+        } catch (e) {
+          $('.alert-danger').removeClass('d-none');
+          $('.error-message').text('حدث خطأ، حاول مرة أخرى.');
+          $('.btn-forgot').prop('disabled', false).html('إرسال');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
