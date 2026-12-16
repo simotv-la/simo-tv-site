@@ -51,4 +51,40 @@
     }
     return { ok: true, email: clean };
   };
+
+  window.ugeenInitHomeAuth = async function () {
+    if (!window.ugeenSupabase) return;
+    try {
+      var res = await window.ugeenSupabase.auth.getSession();
+      var session = res && res.data ? res.data.session : null;
+      if (!session || !session.user) return;
+      var user = session.user;
+      var displayName = (user.user_metadata && user.user_metadata.username) || user.email || 'عضو UGEEN TV';
+      var containers = document.querySelectorAll('.ugeen-member-actions, .ugeen-cta-actions .trial-button');
+      containers.forEach(function (el) {
+        el.innerHTML =
+          '<span class="transparent-button" style="cursor:default;margin-left:10px;">مرحباً، ' +
+          String(displayName).replace(/[<>&"']/g, '') +
+          '</span>' +
+          '<a href="#" class="transparent-button ugeen-logout-btn">تسجيل الخروج <i class="flaticon-left ml-xl-2"></i></a>';
+      });
+      document.querySelectorAll('.ugeen-logout-btn').forEach(function (btn) {
+        btn.addEventListener('click', async function (e) {
+          e.preventDefault();
+          await window.ugeenSupabase.auth.signOut();
+          window.location.reload();
+        });
+      });
+    } catch (e) {}
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (document.querySelector('.ugeen-member-actions, .ugeen-cta-actions')) {
+        window.ugeenInitHomeAuth();
+      }
+    });
+  } else if (document.querySelector('.ugeen-member-actions, .ugeen-cta-actions')) {
+    window.ugeenInitHomeAuth();
+  }
 })();

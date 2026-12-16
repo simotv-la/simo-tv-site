@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>Ugeen IPTV</title>
+    <meta name="description" content="Free IPTV Subscriptions from Ugeen">
+    <meta name="keywords" content="iptv,ugeen,ugeen tv,free,24h,bein,sport,hd,live,stream,m3u,YallaShoot">
+
+    <link rel="stylesheet" href="assets/css/minified.css">
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+
+    <style>
+      /* UGEEN Privacy page refresh - visual only */
+      body {
+        background: #080d1e;
+      }
+
+      .ugeen-privacy-page {
+        direction: rtl;
+        color: #eef3ff;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(34, 211, 238, .10), transparent 30%),
+          radial-gradient(circle at 88% 22%, rgba(168, 85, 247, .16), transparent 32%),
+          linear-gradient(180deg, #080d1e 0%, #060a17 100%);
+      }
+
+      .ugeen-privacy-page .header-section {
+        background: rgba(7, 10, 27, .76);
+        border-bottom: 1px solid rgba(148, 163, 184, .12);
+        backdrop-filter: blur(14px);
+      }
+
+      .ugeen-privacy-logo-text {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 132px;
+        color: transparent !important;
+        font-size: 30px;
+        font-weight: 950;
+        line-height: 1;
+        letter-spacing: 3px;
+        text-decoration: none !important;
+        background: linear-gradient(90deg, #ffffff 0%, #dff3ff 38%, #67d4ff 62%, #d946ef 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        text-shadow: 0 0 18px rgba(129, 140, 248, .75), 0 0 34px rgba(168, 85, 247, .28);
+        filter: drop-shadow(0 0 12px rgba(129, 140, 248, .25));
+      }
+
+      .ugeen-privacy-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 410px;
+        padding: 145px 0 82px;
+        background:
+          radial-gradient(circle at 78% 44%, rgba(124, 58, 237, .35), transparent 34%),
+          radial-gradient(circle at 20% 26%, rgba(34, 211, 238, .09), transparent 28%),
+          linear-gradient(135deg, rgba(9, 14, 35, .98), rgba(13, 9, 42, .98));
+      }
+
+      .ugeen-privacy-hero:before,
+      .ugeen-privacy-hero:after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .ugeen-privacy-hero:before {
+        inset: 0;
+        background:
+          linear-gradient(120deg, transparent 0 52%, rgba(124, 58, 237, .11) 52% 67%, transparent 67%),
+          radial-gradient(circle at 62% 18%, rgba(255,255,255,.08), transparent 14%);
+        opacity: .9;
+      }
+
+      .ugeen-privacy-hero:after {
+        width: 520px;
+        height: 520px;
+        right: -180px;
+        top: -180px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(168,85,247,.22), transparent 66%);
+        filter: blur(2px);
+      }
+
+      .ugeen-privacy-hero .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .ugeen-privacy-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr);
+        gap: 40px;
+        align-items: center;
+      }
+
+      .ugeen-privacy-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #c084fc;
+        font-size: 15px;
+        line-height: 1;
+        font-weight: 950;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .ugeen-privacy-kicker:after {
+        content: '';
+        width: 54px;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #c084fc, transparent);
+      }
+
+      .ugeen-privacy-title {
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(42px, 5.4vw, 72px);
+        line-height: 1.08;
+        font-weight: 950;
+        letter-spacing: .3px;
+        text-shadow: 0 0 28px rgba(255,255,255,.12), 0 0 46px rgba(168,85,247,.18);
+      }
+
+      .ugeen-privacy-title span {
+        color: transparent;
+        background: linear-gradient(90deg, #ffffff, #7dd3fc, #d946ef);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      .ugeen-privacy-subtitle {
+        margin: 22px 0 0;
+        max-width: 560px;
+        color: rgba(237, 244, 255, .80);
+        font-size: 18px;
+        line-height: 1.9;
+        font-weight: 650;
+      }
+
+      .ugeen-privacy-visual {
+        position: relative;
+        min-height: 260px;
+        border-radius: 34px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 44%, rgba(168,85,247,.24), transparent 38%),
+          linear-gradient(180deg, rgba(15,23,42,.70), rgba(3,7,18,.82));
+        border: 1px solid rgba(168, 85, 247, .30);
+        box-shadow: 0 28px 80px rgba(0,0,0,.36), 0 0 44px rgba(124,58,237,.18);
+      }
+
+      .ugeen-privacy-stage {
+        position: absolute;
+        inset: 18px;
+        border-radius: 28px;
+        background:
+          radial-gradient(ellipse at 50% 86%, rgba(168,85,247,.30), transparent 52%),
+          linear-gradient(180deg, rgba(3,7,18,.08), rgba(3,7,18,.36));
+      }
+
+      .ugeen-privacy-shield {
+        position: absolute;
+        width: 150px;
+        height: 176px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        clip-path: polygon(50% 0, 94% 18%, 86% 72%, 50% 100%, 14% 72%, 6% 18%);
+        background: linear-gradient(180deg, rgba(168,85,247,.92), rgba(79,70,229,.78));
+        border: 1px solid rgba(255,255,255,.18);
+        box-shadow: 0 0 46px rgba(168,85,247,.34), 0 28px 70px rgba(0,0,0,.32);
+      }
+
+      .ugeen-privacy-lock {
+        position: absolute;
+        width: 86px;
+        height: 74px;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        border-radius: 18px;
+        background: linear-gradient(135deg, #c084fc, #7c3aed);
+        border: 1px solid rgba(255,255,255,.16);
+        box-shadow: 0 0 30px rgba(168,85,247,.30);
+      }
+
+      .ugeen-privacy-lock:before {
+        content: '';
+        position: absolute;
+        width: 46px;
+        height: 40px;
+        left: 50%;
+        top: -32px;
+        transform: translateX(-50%);
+        border: 9px solid rgba(216,180,254,.95);
+        border-bottom: 0;
+        border-radius: 28px 28px 0 0;
+      }
+
+      .ugeen-privacy-lock:after {
+        content: '';
+        position: absolute;
+        width: 10px;
+        height: 22px;
+        left: 50%;
+        top: 26px;
+        transform: translateX(-50%);
+        border-radius: 99px;
+        background: rgba(15, 23, 42, .72);
+      }
+
+      .ugeen-privacy-section {
+        position: relative;
+        padding: 82px 0;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(124, 58, 237, .12), transparent 34%),
+          linear-gradient(180deg, #060a17 0%, #080d1e 100%);
+      }
+
+      .ugeen-privacy-head {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+
+      .ugeen-privacy-head h2 {
+        color: #ffffff;
+        margin: 0 0 12px;
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.25;
+        font-weight: 950;
+        text-shadow: 0 0 24px rgba(255,255,255,.10);
+      }
+
+      .ugeen-privacy-head p {
+        color: rgba(238,244,255,.72);
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.8;
+        font-weight: 700;
+      }
+
+      .ugeen-privacy-list {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+
+      .ugeen-privacy-item {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        gap: 24px;
+        padding: 30px 34px;
+        border-radius: 28px;
+        border: 1px solid rgba(148, 163, 184, .18);
+        background:
+          radial-gradient(circle at 10% 0%, rgba(168,85,247,.12), transparent 28%),
+          linear-gradient(180deg, rgba(15,23,42,.72), rgba(6,10,24,.88));
+        box-shadow: 0 22px 68px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.025);
+      }
+
+      .ugeen-privacy-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 28px;
+        background: linear-gradient(135deg, #7c3aed, #2563eb);
+        box-shadow: 0 18px 42px rgba(124,58,237,.28), 0 0 26px rgba(59,130,246,.16);
+      }
+
+      .ugeen-privacy-body h3 {
+        color: #ffffff;
+        font-size: 25px;
+        line-height: 1.35;
+        font-weight: 950;
+        margin: 0 0 15px;
+      }
+
+      .ugeen-privacy-body p {
+        color: rgba(238, 244, 255, .82);
+        font-size: 16px;
+        line-height: 2;
+        font-weight: 650;
+        margin: 0 0 13px;
+        text-align: right;
+      }
+
+      .ugeen-privacy-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .footer-section.ugeen-footer-modern {
+        position: relative;
+        overflow: hidden;
+        padding: 66px 0 30px;
+        background:
+          radial-gradient(circle at 16% 18%, rgba(34, 211, 238, .10), transparent 30%),
+          radial-gradient(circle at 86% 18%, rgba(168, 85, 247, .15), transparent 32%),
+          linear-gradient(180deg, #070b18 0%, #050814 100%);
+        border-top: 1px solid rgba(148, 163, 184, .12);
+      }
+
+      .ugeen-footer-modern:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 100%, rgba(124, 58, 237, .12), transparent 34%),
+          linear-gradient(90deg, transparent, rgba(255,255,255,.025), transparent);
+      }
+
+      .ugeen-footer-modern .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .ugeen-footer-grid {
+        display: grid;
+        grid-template-columns: minmax(240px, .9fr) minmax(0, 1.4fr);
+        gap: 36px;
+        align-items: center;
+      }
+
+      .ugeen-footer-logo {
+        display: inline-flex;
+        align-items: center;
+        color: transparent !important;
+        font-size: 34px;
+        font-weight: 950;
+        letter-spacing: 3px;
+        text-decoration: none !important;
+        background: linear-gradient(90deg, #ffffff 0%, #dff3ff 40%, #67d4ff 64%, #d946ef 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 0 14px rgba(129,140,248,.22));
+      }
+
+      .ugeen-footer-desc {
+        max-width: 270px;
+        margin: 14px 0 0;
+        color: rgba(226, 232, 240, .72);
+        font-size: 15px;
+        line-height: 1.8;
+        font-weight: 600;
+      }
+
+      .ugeen-footer-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .ugeen-footer-links a {
+        min-height: 74px;
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, .16);
+        background: rgba(15, 23, 42, .42);
+        color: #ffffff !important;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 900;
+        transition: .18s ease;
+      }
+
+      .ugeen-footer-links a:hover,
+      .ugeen-footer-links a:focus {
+        border-color: rgba(168, 85, 247, .60);
+        background: rgba(88, 28, 135, .24);
+        transform: translateY(-2px);
+      }
+
+      .ugeen-footer-links i {
+        color: #c084fc;
+        font-size: 18px;
+      }
+
+      .ugeen-footer-social {
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .ugeen-footer-social a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid rgba(148, 163, 184, .16);
+        background: rgba(15, 23, 42, .52);
+        color: #ffffff !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        transition: .18s ease;
+      }
+
+      .ugeen-footer-social a:hover {
+        border-color: rgba(34, 211, 238, .60);
+        box-shadow: 0 0 22px rgba(34,211,238,.14);
+        transform: translateY(-2px);
+      }
+
+      .ugeen-footer-copy {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(148, 163, 184, .12);
+        text-align: center;
+      }
+
+      .ugeen-footer-copy p {
+        margin: 0;
+        color: rgba(226, 232, 240, .72);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .ugeen-footer-copy a {
+        color: #c084fc !important;
+        text-decoration: none !important;
+      }
+
+      @media (max-width: 991.98px) {
+        .ugeen-privacy-page .header-wrapper {
+          justify-content: center;
+        }
+
+        .ugeen-privacy-logo-text {
+          font-size: 27px;
+          margin: 0 auto;
+        }
+
+        .ugeen-privacy-hero {
+          min-height: auto;
+          padding: 130px 0 58px;
+          text-align: center;
+        }
+
+        .ugeen-privacy-hero-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .ugeen-privacy-kicker {
+          justify-content: center;
+        }
+
+        .ugeen-privacy-subtitle {
+          margin-left: auto;
+          margin-right: auto;
+          font-size: 16px;
+        }
+
+        .ugeen-privacy-visual {
+          max-width: 560px;
+          margin: 0 auto;
+        }
+
+        .ugeen-privacy-item {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .ugeen-privacy-icon {
+          margin: 0 auto;
+        }
+
+        .ugeen-footer-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .ugeen-footer-desc {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .ugeen-footer-links {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-privacy-logo-text {
+          font-size: 25px;
+        }
+
+        .ugeen-privacy-hero {
+          padding: 112px 0 44px;
+        }
+
+        .ugeen-privacy-title {
+          font-size: 38px;
+        }
+
+        .ugeen-privacy-subtitle {
+          font-size: 14px;
+          line-height: 1.8;
+        }
+
+        .ugeen-privacy-visual {
+          min-height: 210px;
+          border-radius: 24px;
+        }
+
+        .ugeen-privacy-shield {
+          width: 118px;
+          height: 140px;
+        }
+
+        .ugeen-privacy-lock {
+          width: 70px;
+          height: 60px;
+          border-radius: 15px;
+        }
+
+        .ugeen-privacy-lock:before {
+          width: 38px;
+          height: 34px;
+          top: -28px;
+          border-width: 8px;
+          border-bottom: 0;
+        }
+
+        .ugeen-privacy-section {
+          padding: 48px 0;
+        }
+
+        .ugeen-privacy-head h2 {
+          font-size: 31px;
+        }
+
+        .ugeen-privacy-head p {
+          font-size: 14px;
+        }
+
+        .ugeen-privacy-item {
+          border-radius: 22px;
+          padding: 24px 16px;
+          gap: 16px;
+        }
+
+        .ugeen-privacy-icon {
+          width: 62px;
+          height: 62px;
+          border-radius: 20px;
+          font-size: 24px;
+        }
+
+        .ugeen-privacy-body h3 {
+          font-size: 21px;
+        }
+
+        .ugeen-privacy-body p {
+          font-size: 14px;
+          line-height: 1.85;
+        }
+
+        .ugeen-footer-links {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+</head>
+
+<body>
+    <div class="reverse-gear ugeen-privacy-page">
+        <!--============= ScrollToTop Section Starts Here =============-->
+        <div class="preloader">
+            <div class="preloader-inner">
+                <div class="preloader-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <a href="privacy.html#0" class="scrollToTop"><i class="fas fa-angle-up"></i></a>
+        <div class="overlay"></div>
+        <!--============= ScrollToTop Section Ends Here =============-->
+
+
+        <!--============= Header Section Starts Here =============-->
+        <header class="header-section">
+            <div class="container">
+                <div class="header-wrapper">
+                    <div class="logo">
+                        <a href="index.html" class="ugeen-privacy-logo-text">UGEEN</a>
+                    </div>
+                    <ul class="menu">
+                    </ul>
+                    <div class="header-right d-none">
+                      <a href="privacy.html#" class="header-button d-inline-blockk navActionDownload d-none">تحميل كود <i class="fas fa-download pr-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--============= Header Section Ends Here =============-->
+
+        <section class="ugeen-privacy-hero">
+          <div class="container">
+            <div class="ugeen-privacy-hero-grid">
+              <div>
+                <span class="ugeen-privacy-kicker">Privacy Policy</span>
+                <h1 class="ugeen-privacy-title">سياسة <span>الخصوصية</span></h1>
+                <p class="ugeen-privacy-subtitle">يرجى قراءة هذه السياسة بعناية قبل استخدام هذا الموقع.</p>
+              </div>
+              <div class="ugeen-privacy-visual" aria-hidden="true">
+                <div class="ugeen-privacy-stage"></div>
+                <div class="ugeen-privacy-shield"></div>
+                <div class="ugeen-privacy-lock"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!--============= Privacy Section Starts Here =============-->
+        <section class="privacy-section ugeen-privacy-section">
+          <div class="container">
+              <div class="ugeen-privacy-head">
+                  <h2>سياسة الاستخدام</h2>
+                  <p>يرجى قراءة هذه السياسة بعناية قبل استخدام هذا الموقع</p>
+              </div>
+              <div class="ugeen-privacy-list">
+                          <div class="ugeen-privacy-item">
+                              <div class="ugeen-privacy-icon"><i class="fas fa-bullhorn"></i></div>
+                              <div class="ugeen-privacy-body">
+                                  <h3>الاعلانات</h3>
+                                <p>الاعلانات تجعل موقع Ugeen والعديد من مواقع الويب والخدمات التي تستخدمها مجانية كما هو الحال الان، ونسعى جاهدين لضمان كون الإعلانات آمنة وغير بارزة بشكل زائد عن الحد و غير مزعجة للزائر قد الامكان.
+                                يهدف وضع الاعلانات على موقع Ugeen الى الدعم و المردود المادي للموقع الذي يستطيع من خلاله سداد الميزانية الشهرية للبنية التحتية للموقع، التي من خلالها يتم الانفاق على سيرفرات الموقع ذات العدد الكبير الذي يستطيع المستخدم من خلالها الاستمتاع بمشاهدة كافة الاحداث الرياضية والترفيهية - الدولية والمحلية بشكل مباشر و مجاني دائما بالاضافة لميزانية القنوات التي تعمل على مدار الساعة.</p>
+                                <p>نحن نعلم ان من الممكن ان تتسبب هذه الاعلانات في ازعاج المستخدم او انه يرغب في استخدام و تصفح الموقع بدون اعلانات و هذا غير ممكن بكل اسف لانه بدون هذه الاعلانات لا يستطيع موقع Ugeen او اي موقع اخر في الاستمرار.</p>
+                              </div>
+                          </div>
+                          <div class="ugeen-privacy-item">
+                              <div class="ugeen-privacy-icon"><i class="fas fa-copyright"></i></div>
+                              <div class="ugeen-privacy-body">
+                                  <h3>حقوق الطبع والنشر DMCA</h3>
+                                <p>لا يستضيف موقع ugeen.live أي محتوى على خادمه الخاص ويقوم فقط بربط أو تضمين المحتوى الذي تم تحميله إلى مواقع استضافة الفيديو عبر الإنترنت الشهيرة. جميع العلامات التجارية ومقاطع الفيديو والأسماء التجارية وعلامات الخدمة والعمل المحمي بحقوق الطبع والنشر والشعارات المشار إليها هنا هي ملك لأصحابها / شركاتهم. موقع ugeen.live غير مسؤول عما يقوم الآخرون بتحميله على مواقع الطرف الثالث. نحن نحث جميع مالكي حقوق الطبع والنشر ، على إدراك أن الروابط الموجودة في هذا الموقع موجودة في مكان آخر على الويب أو الفيديو المضمن هي من مواقع مختلفة أخرى مثل المذكورة أعلاه !. إذا كانت لديك أية مشكلات قانونية ، فيرجى الاتصال بمالكي / مضيفي ملفات الوسائط المناسبين</p>
+                                <p>يمكنك تقديم شكوى إلى Ugeen ووكيلها المعين إذا كنت تعتقد أن المحتوى الذي تستضيفه Ugeen ينتهك حقوقك بموجب قانون حقوق النشر الأمريكية عن طريق الاتصال بشبكات التواصل أو البريد الإلكتروني</p>
+                              </div>
+                          </div>
+                          <div class="ugeen-privacy-item">
+                              <div class="ugeen-privacy-icon"><i class="fas fa-cookie-bite"></i></div>
+                              <div class="ugeen-privacy-body">
+                                  <h3>كيفية استخدام Google للاعلانات</h3>
+                                <p>تساعد ملفات تعريف الارتباط في جعل الإعلانات أكثر فعالية. فبدون ملفات تعريف الارتباط، ستزداد صعوبة وصول المعلن إلى الجمهور الذي يستهدفه، أو صعوبة معرفة عدد الإعلانات التي تم عرضها وعدد النقرات التي تم إجراؤها على هذه الإعلانات.
+
+                                فالعديد من مواقع الويب مثل المواقع والمدونات الإخبارية تتشارك مع Google لعرض إعلانات لزائريها. وأثناء العمل مع شركائنا، يمكننا استخدام ملفات تعريف الارتباط لعدة أغراض، مثل إيقاف مشاهدتك للإعلان نفسه مرارًا وتكرارًا، واكتشاف النقرات الاحتيالية وإيقافها، وعرض الإعلانات التي يُحتمل أن تكون أكثر صلة (مثل الإعلانات التي تستند إلى مواقع الويب التي زرتها).</p>
+                                <p>نخزن سجلاً بالإعلانات التي نعرضها في سجلاتنا. تتضمن سجلات الخادم غالبًا طلب الويب وعنوان IP ونوع المتصفح ولغة المتصفح وتاريخ الطلب ووقته بالإضافة إلى ملف واحد أو أكثر من ملفات تعريف الارتباط التي قد تعرّف متصفحك بشكل فريد. ويتم تخزين هذه البيانات لعدة أسباب، أهمها الخدمات التي نقدمها وكذلك للمحافظة على أمان أنظمتنا. ونعمل على إخفاء مصدر بيانات السجل هذه عن طريق إزالة جزء من عنوان IP (بعد 9 أشهر) ومعلومات ملفات تعريف الارتباط (بعد 18 شهرًا).</p>
+                              </div>
+                          </div>
+                          <div class="ugeen-privacy-item">
+                              <div class="ugeen-privacy-icon"><i class="fas fa-shield-alt"></i></div>
+                              <div class="ugeen-privacy-body">
+                                  <h3>ملفات تعريف الارتباط للاعلانات</h3>
+                                <p>لمساعدة شركائنا في إدارة إعلاناتهم ومواقع الويب التي تخصهم، نقدم منتجات عديدة مثل AdSense وAdWords وGoogle Analytics ومجموعة من الخدمات الموضوع عليها علامة DoubleClick التجارية. وعند انتقالك إلى صفحة أو مشاهدة إعلان يستخدم أحد هذه المنتجات، سواء في خدمات Google أو المواقع والتطبيقات الأخرى، ربما يتم إرسال ملفات تعريف ارتباط متعددة إلى المتصفح.</p>
+                                <p>قد يتم تعيين ملفات تعريف الارتباط هذه من بعض النطاقات المختلفة، بما في ذلك google.com أو doubleclick.net أو googlesyndication.com أو googleadservices.com أو نطاق مواقع شركائنا. تمكّن بعض منتجاتنا الإعلانية شركاءنا من استخدام خدمات أخرى مع خدماتنا (مثل خدمة قياس الإعلانات والإبلاغ عنها) وقد ترسل هذه الخدمات ملفات تعريف الارتباط الخاصة بها إلى المتصفح الذي تستخدمه. وسيتم تعيين ملفات تعريف الارتباط هذه من نطاقاتها.</p>
+                              </div>
+                          </div>
+              </div>
+          </div>
+        </section>
+        <!--============= Privacy Section Ends Here =============-->
+
+
+        <!--============= Footer Section Starts Here =============-->
+        <footer class="footer-section ugeen-footer-modern">
+            <div class="container">
+                <div class="ugeen-footer-grid">
+                    <div>
+                        <a href="privacy.html#0" class="ugeen-footer-logo">UGEEN</a>
+                        <p class="ugeen-footer-desc">Free IPTV Subscriptions 24 hours free access.</p>
+                    </div>
+                    <div>
+                        <ul class="ugeen-footer-links">
+                            <li><a href="index.html"><i class="fas fa-home"></i><span>الرئيسية</span></a></li>
+                            <li><a href="aboutus.html"><i class="fas fa-globe"></i><span>من نحن</span></a></li>
+                            <li><a href="contact.html"><i class="fas fa-headset"></i><span>إتصل بنا</span></a></li>
+                            <li><a href="privacy.html"><i class="fas fa-shield-alt"></i><span>سياسة الخصوصية</span></a></li>
+                        </ul>
+                        <ul class="ugeen-footer-social">
+                            <li><a href="privacy.html#0" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="privacy.html#0" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ugeen-footer-copy">
+                    <p>كل الحقوق محفوظة 2025 © <a href="privacy.html#0">Ugeen IPTV</a></p>
+                </div>
+            </div>
+        </footer>
+        <!--============= Footer Section Ends Here =============-->
+    </div>
+    <script src="assets/js/minified.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script src="plugins/jquery/jquery.min.js"></script>
+  <script src="plugins/bootstrap-4.3.1/js/bootstrap.bundle.js"></script>
+  <script src="js/socket.io.min.js"></script>
+  <script src="assets/js/moment.min.js"></script>
+
+  <script src="js/generator.js"></script>
+</body>
+</html>

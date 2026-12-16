@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>Ugeen IPTV</title>
+    <meta name="description" content="Free IPTV Subscriptions from Ugeen">
+    <meta name="keywords" content="iptv,ugeen,ugeen tv,free,24h,bein,sport,hd,live,stream,m3u,YallaShoot">
+
+    <link rel="stylesheet" href="assets/css/minified.css">
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+
+    <style>
+      /* UGEEN Contact page refresh - visual only */
+      body {
+        background: #080d1e;
+      }
+
+      .ugeen-contact-page {
+        color: #eef3ff;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(34, 211, 238, .10), transparent 30%),
+          radial-gradient(circle at 88% 22%, rgba(168, 85, 247, .16), transparent 32%),
+          linear-gradient(180deg, #080d1e 0%, #060a17 100%);
+      }
+
+      .ugeen-contact-page .header-section {
+        background: rgba(7, 10, 27, .76);
+        border-bottom: 1px solid rgba(148, 163, 184, .12);
+        backdrop-filter: blur(14px);
+      }
+
+      .ugeen-contact-logo-text {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 132px;
+        color: transparent !important;
+        font-size: 30px;
+        font-weight: 950;
+        line-height: 1;
+        letter-spacing: 3px;
+        text-decoration: none !important;
+        background: linear-gradient(90deg, #ffffff 0%, #dff3ff 38%, #67d4ff 62%, #d946ef 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        text-shadow: 0 0 18px rgba(129, 140, 248, .75), 0 0 34px rgba(168, 85, 247, .28);
+        filter: drop-shadow(0 0 12px rgba(129, 140, 248, .25));
+      }
+
+      .ugeen-contact-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 430px;
+        padding: 150px 0 90px;
+        background:
+          radial-gradient(circle at 78% 44%, rgba(124, 58, 237, .35), transparent 34%),
+          radial-gradient(circle at 20% 26%, rgba(34, 211, 238, .09), transparent 28%),
+          linear-gradient(135deg, rgba(9, 14, 35, .98), rgba(13, 9, 42, .98));
+      }
+
+      .ugeen-contact-hero:before,
+      .ugeen-contact-hero:after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .ugeen-contact-hero:before {
+        inset: 0;
+        background:
+          linear-gradient(120deg, transparent 0 52%, rgba(124, 58, 237, .11) 52% 67%, transparent 67%),
+          radial-gradient(circle at 62% 18%, rgba(255,255,255,.08), transparent 14%);
+        opacity: .9;
+      }
+
+      .ugeen-contact-hero:after {
+        width: 520px;
+        height: 520px;
+        right: -180px;
+        top: -180px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(168,85,247,.22), transparent 66%);
+        filter: blur(2px);
+      }
+
+      .ugeen-contact-hero .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .ugeen-contact-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr);
+        gap: 40px;
+        align-items: center;
+      }
+
+      .ugeen-contact-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #c084fc;
+        font-size: 15px;
+        line-height: 1;
+        font-weight: 950;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .ugeen-contact-kicker:after {
+        content: '';
+        width: 54px;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #c084fc, transparent);
+      }
+
+      .ugeen-contact-title {
+        margin: 0;
+        color: #ffffff;
+        font-size: clamp(42px, 5.4vw, 72px);
+        line-height: 1.08;
+        font-weight: 950;
+        letter-spacing: .3px;
+        text-shadow: 0 0 28px rgba(255,255,255,.12), 0 0 46px rgba(168,85,247,.18);
+      }
+
+      .ugeen-contact-title span {
+        color: transparent;
+        background: linear-gradient(90deg, #ffffff, #7dd3fc, #d946ef);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      .ugeen-contact-subtitle {
+        margin: 22px 0 0;
+        max-width: 560px;
+        color: rgba(237, 244, 255, .80);
+        font-size: 19px;
+        line-height: 1.9;
+        font-weight: 650;
+      }
+
+      .ugeen-contact-visual {
+        position: relative;
+        min-height: 270px;
+        border-radius: 34px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 44%, rgba(168,85,247,.24), transparent 38%),
+          linear-gradient(180deg, rgba(15,23,42,.70), rgba(3,7,18,.82));
+        border: 1px solid rgba(168, 85, 247, .30);
+        box-shadow: 0 28px 80px rgba(0,0,0,.36), 0 0 44px rgba(124,58,237,.18);
+      }
+
+      .ugeen-contact-stage {
+        position: absolute;
+        inset: 18px;
+        border-radius: 28px;
+        background:
+          radial-gradient(ellipse at 50% 86%, rgba(168,85,247,.30), transparent 52%),
+          linear-gradient(180deg, rgba(3,7,18,.08), rgba(3,7,18,.36));
+      }
+
+      .ugeen-contact-envelope {
+        position: absolute;
+        width: 210px;
+        height: 132px;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        border-radius: 22px;
+        background: linear-gradient(135deg, rgba(168,85,247,.92), rgba(79,70,229,.82));
+        border: 1px solid rgba(237,233,254,.25);
+        box-shadow: 0 0 38px rgba(168,85,247,.30), 0 28px 70px rgba(0,0,0,.32);
+      }
+
+      .ugeen-contact-envelope:before,
+      .ugeen-contact-envelope:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+
+      .ugeen-contact-envelope:before {
+        background:
+          linear-gradient(35deg, transparent 48%, rgba(255,255,255,.22) 49% 51%, transparent 52%),
+          linear-gradient(-35deg, transparent 48%, rgba(255,255,255,.18) 49% 51%, transparent 52%);
+      }
+
+      .ugeen-contact-envelope:after {
+        width: 120px;
+        height: 120px;
+        inset: auto auto -54px 50%;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(216,180,254,.28), transparent 65%);
+        filter: blur(1px);
+      }
+
+      .ugeen-contact-headset {
+        position: absolute;
+        width: 132px;
+        height: 132px;
+        right: 66%;
+        top: 22%;
+        border-radius: 50%;
+        border: 16px solid rgba(15, 23, 42, .88);
+        border-bottom-color: transparent;
+        box-shadow: 0 0 24px rgba(168,85,247,.16);
+      }
+
+      .ugeen-contact-headset:before,
+      .ugeen-contact-headset:after {
+        content: '';
+        position: absolute;
+        width: 34px;
+        height: 52px;
+        top: 54px;
+        border-radius: 13px;
+        background: linear-gradient(180deg, #a855f7, #4f46e5);
+        box-shadow: 0 0 18px rgba(168,85,247,.25);
+      }
+
+      .ugeen-contact-headset:before {
+        left: -20px;
+      }
+
+      .ugeen-contact-headset:after {
+        right: -20px;
+      }
+
+      .ugeen-contact-bubble {
+        position: absolute;
+        width: 86px;
+        height: 58px;
+        right: 14%;
+        top: 25%;
+        border-radius: 22px 22px 22px 6px;
+        background: linear-gradient(135deg, rgba(192,132,252,.92), rgba(124,58,237,.76));
+        border: 1px solid rgba(255,255,255,.16);
+        box-shadow: 0 0 30px rgba(168,85,247,.28);
+      }
+
+      .ugeen-contact-bubble:before {
+        content: '•••';
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        letter-spacing: 6px;
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .ugeen-contact-content-section {
+        position: relative;
+        padding: 86px 0;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(124, 58, 237, .12), transparent 34%),
+          linear-gradient(180deg, #060a17 0%, #080d1e 100%);
+      }
+
+      .ugeen-contact-panel {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 48px;
+        border-radius: 34px;
+        border: 1px solid rgba(148, 163, 184, .18);
+        background:
+          radial-gradient(circle at 20% 0%, rgba(168,85,247,.15), transparent 34%),
+          radial-gradient(circle at 90% 100%, rgba(34,211,238,.08), transparent 30%),
+          linear-gradient(180deg, rgba(15,23,42,.78), rgba(6,10,24,.88));
+        box-shadow: 0 26px 80px rgba(0,0,0,.36), inset 0 0 0 1px rgba(255,255,255,.025);
+      }
+
+      .ugeen-contact-panel-grid {
+        display: grid;
+        grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr);
+        gap: 38px;
+        align-items: center;
+      }
+
+      .ugeen-contact-question {
+        text-align: left;
+        padding-right: 32px;
+        border-right: 1px solid rgba(148, 163, 184, .14);
+      }
+
+      .ugeen-contact-question-icon {
+        width: 94px;
+        height: 94px;
+        margin-bottom: 22px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 36px;
+        background: linear-gradient(135deg, #7c3aed, #2563eb);
+        box-shadow: 0 18px 42px rgba(124,58,237,.28), 0 0 26px rgba(59,130,246,.16);
+      }
+
+      .ugeen-contact-question h3 {
+        color: #ffffff;
+        font-size: 38px;
+        line-height: 1.22;
+        font-weight: 950;
+        margin: 0 0 16px;
+        text-shadow: 0 0 22px rgba(255,255,255,.10);
+      }
+
+      .ugeen-contact-question h3 span {
+        color: #c084fc;
+      }
+
+      .ugeen-contact-question p {
+        color: rgba(238,244,255,.76);
+        font-size: 17px;
+        line-height: 1.9;
+        font-weight: 650;
+        margin: 0;
+      }
+
+      .ugeen-contact-cards {
+        display: grid;
+        gap: 18px;
+      }
+
+      .ugeen-contact-card {
+        min-height: 132px;
+        border-radius: 24px;
+        border: 1px solid rgba(148, 163, 184, .16);
+        background: rgba(15, 23, 42, .48);
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+        padding: 20px 24px;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.025);
+      }
+
+      .ugeen-contact-card-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 21px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 26px;
+        background: linear-gradient(135deg, #9333ea, #4f46e5);
+        box-shadow: 0 14px 32px rgba(124,58,237,.26);
+      }
+
+      .ugeen-contact-card h5 {
+        color: #ffffff;
+        font-size: 20px;
+        line-height: 1.35;
+        font-weight: 950;
+        margin: 0 0 7px;
+      }
+
+      .ugeen-contact-card a,
+      .ugeen-contact-card p {
+        color: #d8b4fe !important;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+        font-weight: 800;
+        text-decoration: none !important;
+        overflow-wrap: anywhere;
+      }
+
+      .ugeen-contact-card a:hover {
+        color: #ffffff !important;
+      }
+
+      .footer-section.ugeen-footer-modern {
+        position: relative;
+        overflow: hidden;
+        padding: 66px 0 30px;
+        background:
+          radial-gradient(circle at 16% 18%, rgba(34, 211, 238, .10), transparent 30%),
+          radial-gradient(circle at 86% 18%, rgba(168, 85, 247, .15), transparent 32%),
+          linear-gradient(180deg, #070b18 0%, #050814 100%);
+        border-top: 1px solid rgba(148, 163, 184, .12);
+      }
+
+      .ugeen-footer-modern:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 100%, rgba(124, 58, 237, .12), transparent 34%),
+          linear-gradient(90deg, transparent, rgba(255,255,255,.025), transparent);
+      }
+
+      .ugeen-footer-modern .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .ugeen-footer-grid {
+        display: grid;
+        grid-template-columns: minmax(240px, .9fr) minmax(0, 1.4fr);
+        gap: 36px;
+        align-items: center;
+      }
+
+      .ugeen-footer-logo {
+        display: inline-flex;
+        align-items: center;
+        color: transparent !important;
+        font-size: 34px;
+        font-weight: 950;
+        letter-spacing: 3px;
+        text-decoration: none !important;
+        background: linear-gradient(90deg, #ffffff 0%, #dff3ff 40%, #67d4ff 64%, #d946ef 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 0 14px rgba(129,140,248,.22));
+      }
+
+      .ugeen-footer-desc {
+        max-width: 270px;
+        margin: 14px 0 0;
+        color: rgba(226, 232, 240, .72);
+        font-size: 15px;
+        line-height: 1.8;
+        font-weight: 600;
+      }
+
+      .ugeen-footer-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .ugeen-footer-links a {
+        min-height: 74px;
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, .16);
+        background: rgba(15, 23, 42, .42);
+        color: #ffffff !important;
+        text-decoration: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 900;
+        transition: .18s ease;
+      }
+
+      .ugeen-footer-links a:hover,
+      .ugeen-footer-links a:focus {
+        border-color: rgba(168, 85, 247, .60);
+        background: rgba(88, 28, 135, .24);
+        transform: translateY(-2px);
+      }
+
+      .ugeen-footer-links i {
+        color: #c084fc;
+        font-size: 18px;
+      }
+
+      .ugeen-footer-social {
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .ugeen-footer-social a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid rgba(148, 163, 184, .16);
+        background: rgba(15, 23, 42, .52);
+        color: #ffffff !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        transition: .18s ease;
+      }
+
+      .ugeen-footer-social a:hover {
+        border-color: rgba(34, 211, 238, .60);
+        box-shadow: 0 0 22px rgba(34,211,238,.14);
+        transform: translateY(-2px);
+      }
+
+      .ugeen-footer-copy {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(148, 163, 184, .12);
+        text-align: center;
+      }
+
+      .ugeen-footer-copy p {
+        margin: 0;
+        color: rgba(226, 232, 240, .72);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .ugeen-footer-copy a {
+        color: #c084fc !important;
+        text-decoration: none !important;
+      }
+
+      @media (max-width: 991.98px) {
+        .ugeen-contact-page .header-wrapper {
+          justify-content: center;
+        }
+
+        .ugeen-contact-logo-text {
+          font-size: 27px;
+          margin: 0 auto;
+        }
+
+        .ugeen-contact-hero {
+          min-height: auto;
+          padding: 130px 0 58px;
+          text-align: center;
+        }
+
+        .ugeen-contact-hero-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .ugeen-contact-kicker {
+          justify-content: center;
+        }
+
+        .ugeen-contact-subtitle {
+          margin-left: auto;
+          margin-right: auto;
+          font-size: 16px;
+        }
+
+        .ugeen-contact-visual {
+          max-width: 560px;
+          margin: 0 auto;
+        }
+
+        .ugeen-contact-panel {
+          padding: 36px 24px;
+        }
+
+        .ugeen-contact-panel-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .ugeen-contact-question {
+          text-align: center;
+          padding-right: 0;
+          border-right: 0;
+          border-bottom: 1px solid rgba(148, 163, 184, .14);
+          padding-bottom: 28px;
+        }
+
+        .ugeen-contact-question-icon {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .ugeen-footer-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .ugeen-footer-desc {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .ugeen-footer-links {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-contact-logo-text {
+          font-size: 25px;
+        }
+
+        .ugeen-contact-hero {
+          padding: 112px 0 44px;
+        }
+
+        .ugeen-contact-title {
+          font-size: 38px;
+        }
+
+        .ugeen-contact-subtitle {
+          font-size: 14px;
+          line-height: 1.8;
+        }
+
+        .ugeen-contact-visual {
+          min-height: 210px;
+          border-radius: 24px;
+        }
+
+        .ugeen-contact-envelope {
+          width: 160px;
+          height: 104px;
+        }
+
+        .ugeen-contact-headset {
+          width: 92px;
+          height: 92px;
+          border-width: 11px;
+          right: 65%;
+          top: 26%;
+        }
+
+        .ugeen-contact-headset:before,
+        .ugeen-contact-headset:after {
+          width: 25px;
+          height: 39px;
+          top: 38px;
+        }
+
+        .ugeen-contact-bubble {
+          width: 64px;
+          height: 45px;
+          top: 26%;
+        }
+
+        .ugeen-contact-content-section {
+          padding: 48px 0;
+        }
+
+        .ugeen-contact-panel {
+          border-radius: 24px;
+          padding: 28px 16px;
+        }
+
+        .ugeen-contact-question h3 {
+          font-size: 30px;
+        }
+
+        .ugeen-contact-question p {
+          font-size: 14px;
+        }
+
+        .ugeen-contact-card {
+          min-height: auto;
+          grid-template-columns: 56px minmax(0, 1fr);
+          gap: 14px;
+          padding: 16px;
+          border-radius: 18px;
+        }
+
+        .ugeen-contact-card-icon {
+          width: 52px;
+          height: 52px;
+          border-radius: 17px;
+          font-size: 21px;
+        }
+
+        .ugeen-contact-card h5 {
+          font-size: 16px;
+        }
+
+        .ugeen-contact-card a,
+        .ugeen-contact-card p {
+          font-size: 14px;
+        }
+
+        .ugeen-footer-links {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+</head>
+
+<body>
+    <div class="reverse-gear ugeen-contact-page">
+        <!--============= ScrollToTop Section Starts Here =============-->
+        <div class="preloader">
+            <div class="preloader-inner">
+                <div class="preloader-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <a href="contact.html#0" class="scrollToTop"><i class="fas fa-angle-up"></i></a>
+        <div class="overlay"></div>
+        <!--============= ScrollToTop Section Ends Here =============-->
+
+
+        <!--============= Header Section Starts Here =============-->
+        <header class="header-section">
+            <div class="container">
+                <div class="header-wrapper">
+                    <div class="logo">
+                        <a href="index.html" class="ugeen-contact-logo-text">UGEEN</a>
+                    </div>
+                    <ul class="menu">
+                    </ul>
+                    <div class="header-right d-none">
+                      <a href="contact.html#" class="header-button d-inline-blockk navActionDownload d-none">تحميل كود <i class="fas fa-download pr-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--============= Header Section Ends Here =============-->
+
+        <section class="ugeen-contact-hero">
+          <div class="container">
+            <div class="ugeen-contact-hero-grid">
+              <div class="ugeen-contact-hero-content">
+                <span class="ugeen-contact-kicker">Contact Us</span>
+                <h1 class="ugeen-contact-title">Get in Touch with <span>Ugeen IPTV</span></h1>
+                <p class="ugeen-contact-subtitle">سواء كنت تبحث عن عرض توضيحي ، لديك سؤال دعم أو استفسار اتصل بنا.</p>
+              </div>
+              <div class="ugeen-contact-visual" aria-hidden="true">
+                <div class="ugeen-contact-stage"></div>
+                <div class="ugeen-contact-headset"></div>
+                <div class="ugeen-contact-envelope"></div>
+                <div class="ugeen-contact-bubble"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!--============= Contact Section Starts Here =============-->
+        <section class="contact-section ugeen-contact-content-section">
+          <div class="container">
+              <div class="ugeen-contact-panel">
+                <div class="ugeen-contact-panel-grid">
+                  <div class="ugeen-contact-question">
+                    <div class="ugeen-contact-question-icon"><i class="fas fa-question"></i></div>
+                    <h3>هل لديك <span>أسئلة؟</span></h3>
+                    <p>لديك أسئلة حول الخدمات؟ لدينا إجابات!</p>
+                  </div>
+                  <div class="ugeen-contact-cards">
+                    <div class="ugeen-contact-card">
+                      <div class="ugeen-contact-card-icon"><i class="fas fa-envelope"></i></div>
+                      <div>
+                        <h5>ارسل لنا عبر البريد الإلكتروني</h5>
+                        <a href="Mailto:support@ugeen.net">support@ugeen.net</a>
+                      </div>
+                    </div>
+                    <div class="ugeen-contact-card">
+                      <div class="ugeen-contact-card-icon"><i class="fas fa-clipboard-list"></i></div>
+                      <div>
+                        <h5>قم بفتح تذكرة دعم</h5>
+                        <p>من خلال صفحة العضوية الخاصة بك</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </section>
+        <!--============= Contact Section Ends Here =============-->
+
+
+        <!--============= Footer Section Starts Here =============-->
+        <footer class="footer-section ugeen-footer-modern">
+            <div class="container">
+                <div class="ugeen-footer-grid">
+                    <div>
+                        <a href="contact.html#0" class="ugeen-footer-logo">UGEEN</a>
+                        <p class="ugeen-footer-desc">Free IPTV Subscriptions 24 hours free access.</p>
+                    </div>
+                    <div>
+                        <ul class="ugeen-footer-links">
+                            <li><a href="index.html"><i class="fas fa-home"></i><span>الرئيسية</span></a></li>
+                            <li><a href="aboutus.html"><i class="fas fa-globe"></i><span>من نحن</span></a></li>
+                            <li><a href="contact.html"><i class="fas fa-headset"></i><span>إتصل بنا</span></a></li>
+                            <li><a href="privacy.html"><i class="fas fa-shield-alt"></i><span>سياسة الخصوصية</span></a></li>
+                        </ul>
+                        <ul class="ugeen-footer-social">
+                            <li><a href="contact.html#0" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="contact.html#0" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ugeen-footer-copy">
+                    <p>كل الحقوق محفوظة 2025 © <a href="contact.html#0">Ugeen IPTV</a></p>
+                </div>
+            </div>
+        </footer>
+        <!--============= Footer Section Ends Here =============-->
+    </div>
+    <script src="assets/js/minified.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script src="plugins/jquery/jquery.min.js"></script>
+  <script src="plugins/bootstrap-4.3.1/js/bootstrap.bundle.js"></script>
+  <script src="js/socket.io.min.js"></script>
+  <script src="assets/js/moment.min.js"></script>
+
+  <script src="js/generator.js"></script>
+</body>
+</html>

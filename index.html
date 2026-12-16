@@ -1,0 +1,3311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>Ugeen TV - Live Sports & Free Streaming</title>
+    <meta content='UgeenTV افضل موقع لمتابعة الأخبار الرياضية والترفيهية على مدار الساعة' name='description'/>
+    <meta content='رياضة, ترفيه, أخبار رياضية, ملخصات المباريات, تغطية أحداث, رياضة عالمية, قنوات رياضية, تطبيق رياضي, live sports, streaming, entertainment, football live, sports highlights, watch online, premium channels, sports app, live tv' name='keywords'/>
+    <link rel="stylesheet" href="assets/css/minified.css">
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+    
+    <style>
+      .modal-title, .modal-body {
+        color: #262525;
+      }
+      .modal-header .close {
+        display: none;
+      }
+
+
+      .ugeen-guest-modal .modal-dialog {
+        max-width: 640px;
+      }
+      .ugeen-guest-modal .modal-content {
+        direction: rtl;
+        text-align: right;
+        color: #eef3ff;
+        overflow: hidden;
+        border-radius: 22px;
+        border: 1px solid rgba(139, 92, 246, .62);
+        background:
+          radial-gradient(circle at 20% 0%, rgba(99, 102, 241, .22), transparent 34%),
+          radial-gradient(circle at 85% 100%, rgba(34, 211, 238, .12), transparent 32%),
+          linear-gradient(180deg, #151d31 0%, #0b1020 100%);
+        box-shadow: 0 0 0 1px rgba(255,255,255,.035), 0 24px 80px rgba(0,0,0,.62), 0 0 46px rgba(124,58,237,.22);
+      }
+      .ugeen-guest-modal .modal-header {
+        border-bottom: 1px solid rgba(148, 163, 184, .16);
+        background: rgba(15, 23, 42, .48);
+        padding: 18px 24px;
+        align-items: center;
+      }
+      .ugeen-guest-modal .modal-title {
+        color: #ffffff !important;
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: .2px;
+        text-shadow: 0 0 18px rgba(129,140,248,.45);
+      }
+      .ugeen-guest-modal .modal-header .close {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        margin: 0;
+        border-radius: 14px;
+        color: #dbeafe;
+        background: rgba(15, 23, 42, .65);
+        border: 1px solid rgba(148, 163, 184, .16);
+        opacity: .9;
+        text-shadow: none;
+      }
+      .ugeen-guest-modal .modal-body {
+        color: #dbeafe !important;
+        padding: 26px;
+      }
+      .ugeen-guest-modal .modal-footer {
+        border-top: 1px solid rgba(148, 163, 184, .14);
+        background: transparent !important;
+        padding: 0 26px 26px;
+      }
+      .ugeen-guest-success-head,
+      .ugeen-guest-error-card,
+      .ugeen-guest-loading-card {
+        text-align: center;
+      }
+      .ugeen-guest-success-head h3,
+      .ugeen-guest-error-card h3,
+      .ugeen-guest-loading-card h3 {
+        margin: 12px 0 6px;
+        color: #fff;
+        font-size: 27px;
+        line-height: 1.45;
+        font-weight: 900;
+      }
+      .ugeen-guest-success-head p,
+      .ugeen-guest-error-card p,
+      .ugeen-guest-loading-card p {
+        margin: 0;
+        color: #b7c4da;
+        font-size: 15px;
+      }
+      .ugeen-guest-success-icon,
+      .ugeen-guest-error-icon {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+      }
+      .ugeen-guest-success-icon {
+        color: #34f5cb;
+        background: radial-gradient(circle, rgba(45,212,191,.26), rgba(45,212,191,.08));
+        border: 1px solid rgba(45,212,191,.45);
+        box-shadow: 0 0 38px rgba(45,212,191,.28);
+      }
+      .ugeen-guest-error-icon {
+        color: #ff6b9a;
+        background: radial-gradient(circle, rgba(244,63,94,.24), rgba(244,63,94,.07));
+        border: 1px solid rgba(244,63,94,.45);
+        box-shadow: 0 0 38px rgba(244,63,94,.25);
+      }
+      .ugeen-guest-credentials {
+        margin-top: 22px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, .14);
+        background: rgba(8, 13, 28, .44);
+      }
+      .ugeen-guest-row {
+        display: grid;
+        grid-template-columns: 46px 94px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        min-height: 66px;
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(148, 163, 184, .12);
+      }
+      .ugeen-guest-row:last-child {
+        border-bottom: 0;
+      }
+      .ugeen-guest-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #c4b5fd;
+        background: linear-gradient(135deg, rgba(109,40,217,.62), rgba(30,64,175,.34));
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+      }
+      .ugeen-guest-label {
+        direction: ltr;
+        text-align: left;
+        color: #d7def0;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .ugeen-guest-value {
+        direction: ltr;
+        text-align: left;
+        color: #f8fbff;
+        font-size: 17px;
+        font-weight: 900;
+        overflow-wrap: anywhere;
+      }
+      .ugeen-guest-row:nth-child(5) .ugeen-guest-value {
+        color: #35e6a4;
+        text-shadow: 0 0 18px rgba(16,185,129,.2);
+      }
+      .ugeen-guest-copy {
+        border: 1px solid rgba(168, 85, 247, .48);
+        border-radius: 12px;
+        color: #efe7ff;
+        background: rgba(88, 28, 135, .28);
+        min-width: 84px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: .18s ease;
+      }
+      .ugeen-guest-copy:hover,
+      .ugeen-guest-copy.copied {
+        color: #fff;
+        background: rgba(124, 58, 237, .58);
+        box-shadow: 0 0 20px rgba(124,58,237,.28);
+      }
+      .ugeen-guest-m3u {
+        color: #8b8cff !important;
+        font-weight: 900;
+        text-decoration: none !important;
+      }
+      .ugeen-guest-m3u:hover {
+        color: #c4b5fd !important;
+      }
+      .ugeen-guest-close-btn,
+      .ugeen-guest-error-btn {
+        width: 100%;
+        border: 0 !important;
+        border-radius: 16px !important;
+        color: #fff !important;
+        min-height: 50px;
+        font-size: 18px;
+        font-weight: 900;
+      }
+      .ugeen-guest-close-btn {
+        background: linear-gradient(135deg, #4f7cff, #8b5cf6) !important;
+        box-shadow: 0 14px 36px rgba(99,102,241,.28) !important;
+      }
+      .ugeen-guest-error-btn {
+        background: linear-gradient(135deg, #f43f78, #be185d) !important;
+        box-shadow: 0 14px 36px rgba(244,63,94,.25) !important;
+      }
+      .ugeen-guest-loading-modal .modal-dialog {
+        max-width: 520px;
+      }
+      .ugeen-guest-loading-card {
+        padding: 8px 0 10px;
+      }
+      .ugeen-guest-loader-ring {
+        width: 94px;
+        height: 94px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        position: relative;
+        border: 2px dotted rgba(139, 92, 246, .42);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ugeen-guest-loader-ring:before {
+        content: '';
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 6px solid rgba(96,165,250,.18);
+        border-top-color: #7c82ff;
+        animation: ugeenGuestSpin 1s linear infinite;
+        box-shadow: 0 0 30px rgba(124,130,255,.18);
+      }
+      @keyframes ugeenGuestSpin { to { transform: rotate(360deg); } }
+      .ugeen-guest-error-modal .modal-content {
+        border-color: rgba(244, 63, 94, .64);
+        box-shadow: 0 24px 80px rgba(0,0,0,.62), 0 0 42px rgba(244,63,94,.22);
+      }
+      .ugeen-guest-success-modal .modal-content {
+        border-color: rgba(139, 92, 246, .64);
+      }
+      @media (max-width: 575.98px) {
+        .ugeen-guest-modal .modal-dialog {
+          max-width: none;
+          margin: 12px;
+        }
+        .ugeen-guest-modal .modal-body {
+          padding: 20px 14px;
+        }
+        .ugeen-guest-modal .modal-header {
+          padding: 14px 16px;
+        }
+        .ugeen-guest-success-head h3,
+        .ugeen-guest-error-card h3,
+        .ugeen-guest-loading-card h3 {
+          font-size: 22px;
+        }
+        .ugeen-guest-row {
+          grid-template-columns: 40px minmax(0, 1fr) auto;
+          gap: 10px;
+          padding: 10px;
+        }
+        .ugeen-guest-label {
+          grid-column: 2 / 3;
+          font-size: 13px;
+        }
+        .ugeen-guest-value {
+          grid-column: 2 / 3;
+          font-size: 15px;
+        }
+        .ugeen-guest-copy {
+          grid-column: 3 / 4;
+          grid-row: 1 / 3;
+          min-width: 68px;
+          height: 36px;
+          font-size: 13px;
+        }
+        .ugeen-guest-download-row {
+          grid-template-columns: 40px minmax(0, 1fr);
+        }
+        .ugeen-guest-download-row .ugeen-guest-value {
+          grid-column: 2 / 3;
+        }
+      }
+    </style>
+
+    <style>
+      /* UGEEN home hero image replacement: removes the old video button safely */
+      .ugeen-home-players-wrap {
+        cursor: default;
+        pointer-events: none;
+        display: block;
+      }
+      .ugeen-home-players-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 22px;
+        filter: drop-shadow(0 24px 55px rgba(78, 31, 180, .34));
+      }
+      @media (max-width: 991.98px) {
+        .ugeen-home-players-wrap {
+          margin: 12px auto 0;
+          max-width: 96%;
+        }
+        .ugeen-home-players-wrap img {
+          border-radius: 18px;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* UGEEN option 03 - Neon download code button */
+      .header-right .navActionDownload {
+        position: relative;
+        min-height: 46px;
+        padding: 0 28px !important;
+        border-radius: 999px !important;
+        border: 2px solid rgba(191, 64, 255, .72) !important;
+        background: rgba(14, 18, 54, .42) !important;
+        color: #ffffff !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: .1px;
+        text-decoration: none !important;
+        box-shadow:
+          0 0 0 1px rgba(84, 170, 255, .22) inset,
+          0 0 20px rgba(196, 64, 255, .34),
+          0 0 32px rgba(56, 189, 248, .16);
+        overflow: hidden;
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+      }
+
+      .header-right .navActionDownload:before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        background: linear-gradient(90deg, rgba(236,72,153,.72), rgba(139,92,246,.72), rgba(56,189,248,.72));
+        opacity: .16;
+        pointer-events: none;
+      }
+
+      .header-right .navActionDownload:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 80px;
+        left: -110px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+        transform: skewX(-18deg);
+        animation: ugeenDownloadShine 3.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .header-right .navActionDownload i {
+        position: relative;
+        z-index: 1;
+        width: 26px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 17px;
+        text-shadow: 0 0 14px rgba(255,255,255,.42);
+      }
+
+      .header-right .navActionDownload {
+        text-shadow: 0 0 14px rgba(255,255,255,.26);
+      }
+
+      .header-right .navActionDownload:hover,
+      .header-right .navActionDownload:focus {
+        color: #ffffff !important;
+        transform: translateY(-1px);
+        border-color: rgba(86, 196, 255, .95) !important;
+        background: rgba(18, 24, 74, .58) !important;
+        box-shadow:
+          0 0 0 1px rgba(255,255,255,.12) inset,
+          0 0 26px rgba(236,72,153,.32),
+          0 0 40px rgba(56,189,248,.24);
+      }
+
+      @keyframes ugeenDownloadShine {
+        0%, 42% { left: -110px; }
+        70%, 100% { left: calc(100% + 110px); }
+      }
+
+      @media (max-width: 575.98px) {
+        .header-right .navActionDownload {
+          min-height: 40px;
+          padding: 0 20px !important;
+          font-size: 13px;
+          gap: 9px;
+          border-width: 1.5px !important;
+        }
+
+        .header-right .navActionDownload i {
+          width: 22px;
+          height: 22px;
+          font-size: 14px;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* UGEEN latest index hero/title/sponsors polish - visual only */
+      .ugeen-home-logo-text {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 132px;
+        color: transparent !important;
+        font-size: 30px;
+        font-weight: 950;
+        line-height: 1;
+        letter-spacing: 3px;
+        text-decoration: none !important;
+        background: linear-gradient(90deg, #ffffff 0%, #dff3ff 38%, #67d4ff 62%, #d946ef 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        text-shadow: 0 0 18px rgba(129, 140, 248, .75), 0 0 34px rgba(168, 85, 247, .28);
+        filter: drop-shadow(0 0 12px rgba(129, 140, 248, .25));
+      }
+
+      .banner-content-14 {
+        position: relative;
+        z-index: 2;
+      }
+
+      .banner-content-14 .ugeen-hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: #ffad32 !important;
+        padding: 8px 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 173, 50, .26);
+        background: rgba(255, 173, 50, .06);
+        box-shadow: 0 0 22px rgba(255, 142, 35, .12);
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: .2px;
+      }
+
+      .banner-content-14 .ugeen-hero-kicker:before,
+      .banner-content-14 .ugeen-hero-kicker:after {
+        content: '';
+        width: 46px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 173, 50, .9), transparent);
+      }
+
+      .banner-content-14 .ugeen-title-gradient {
+        display: block;
+        margin: 26px 0 14px;
+        font-size: clamp(54px, 7vw, 92px);
+        line-height: .98;
+        font-weight: 950;
+        letter-spacing: 2px;
+        color: transparent !important;
+        background: linear-gradient(90deg, #ffffff 0%, #dbeafe 28%, #5bd7ff 55%, #c03cff 84%, #ff65e6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        text-shadow: 0 0 24px rgba(95, 165, 250, .32), 0 0 46px rgba(168, 85, 247, .24);
+        filter: drop-shadow(0 0 14px rgba(99, 102, 241, .24));
+      }
+
+      .ugeen-hero-subtitle {
+        margin: 0;
+        color: rgba(255, 255, 255, .92);
+        font-size: 27px;
+        line-height: 1.7;
+        font-weight: 800;
+        letter-spacing: .4px;
+      }
+
+      .ugeen-hero-desc {
+        margin: 22px auto 0;
+        max-width: 520px;
+        color: rgba(229, 239, 255, .78);
+        font-size: 17px;
+        line-height: 1.9;
+        font-weight: 600;
+      }
+
+      .ugeen-home-players-wrap {
+        pointer-events: none;
+        display: block;
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(129, 140, 248, .44);
+        background: rgba(8, 13, 31, .50);
+        box-shadow: 0 18px 55px rgba(4, 8, 24, .38), 0 0 34px rgba(124, 58, 237, .22);
+      }
+
+      .ugeen-home-players-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 24px;
+        filter: saturate(1.06) contrast(1.03);
+      }
+
+      .ugeen-package-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        padding: 24px;
+        margin-top: 16px;
+        border-radius: 24px;
+        border: 1px solid rgba(129, 140, 248, .22);
+        background: linear-gradient(180deg, rgba(7, 11, 30, .42), rgba(7, 11, 30, .20));
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .025), 0 20px 60px rgba(0,0,0,.16);
+      }
+
+      .ugeen-package-card {
+        min-height: 100px;
+        border-radius: 18px;
+        border: 1px solid rgba(129, 140, 248, .22);
+        background: rgba(9, 13, 35, .56);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #fff;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.025);
+      }
+
+      .ugeen-package-card strong {
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 950;
+        letter-spacing: .6px;
+      }
+
+      .ugeen-package-card span {
+        color: rgba(226, 232, 255, .82);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .ugeen-package-sports strong { color: #ffffff; text-shadow: 0 0 18px rgba(255,255,255,.18); }
+      .ugeen-package-drama strong { color: #ff2d2d; text-shadow: 0 0 18px rgba(255,45,45,.25); }
+      .ugeen-package-family strong { color: #ff1313; text-shadow: 0 0 18px rgba(255,19,19,.25); }
+      .ugeen-package-ent strong { color: #ffffff; text-shadow: 0 0 18px rgba(255,255,255,.18); }
+
+      @media (max-width: 991.98px) {
+        .ugeen-home-logo-text {
+          font-size: 27px;
+          margin: 0 auto;
+        }
+
+        .header-wrapper {
+          justify-content: center;
+          gap: 14px;
+        }
+
+        .header-right {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          order: 2;
+        }
+
+        .banner-content-14 {
+          text-align: center;
+          margin-top: 20px;
+        }
+
+        .banner-content-14 .ugeen-hero-kicker {
+          font-size: 15px;
+          padding: 7px 16px;
+        }
+
+        .banner-content-14 .ugeen-hero-kicker:before,
+        .banner-content-14 .ugeen-hero-kicker:after {
+          width: 26px;
+        }
+
+        .banner-content-14 .ugeen-title-gradient {
+          font-size: 54px;
+          margin: 20px 0 10px;
+          letter-spacing: 1px;
+        }
+
+        .ugeen-hero-subtitle {
+          font-size: 21px;
+        }
+
+        .ugeen-hero-desc {
+          font-size: 14px;
+          margin-top: 15px;
+        }
+
+        .ugeen-home-players-wrap {
+          border-radius: 18px;
+          margin: 18px auto 0;
+          max-width: 96%;
+        }
+
+        .ugeen-home-players-wrap img {
+          border-radius: 18px;
+        }
+
+        .ugeen-package-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+          padding: 12px;
+          margin-top: 20px;
+          border-radius: 18px;
+        }
+
+        .ugeen-package-card {
+          min-height: 84px;
+          border-radius: 14px;
+        }
+
+        .ugeen-package-card strong {
+          font-size: 20px;
+        }
+
+        .ugeen-package-card span {
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-home-logo-text {
+          font-size: 25px;
+        }
+
+        .banner-content-14 .ugeen-title-gradient {
+          font-size: 46px;
+        }
+
+        .ugeen-hero-subtitle {
+          font-size: 18px;
+        }
+
+        .ugeen-hero-desc {
+          font-size: 13px;
+        }
+      }
+
+      /* UGEEN Telegram Header Button - Option 1: Neon Capsule & Live Glow */
+      @keyframes tgPulseGlow {
+        0%, 100% {
+          box-shadow: 0 0 15px rgba(0, 210, 255, 0.5), 0 0 30px rgba(0, 136, 204, 0.3), inset 0 0 10px rgba(0, 210, 255, 0.2);
+          border-color: rgba(0, 210, 255, 0.7);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(0, 210, 255, 0.8), 0 0 45px rgba(0, 136, 204, 0.5), inset 0 0 16px rgba(0, 210, 255, 0.4);
+          border-color: #00f2fe;
+        }
+      }
+      @keyframes tgDotBlink {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.35); opacity: 0.6; }
+      }
+
+      .ugeen-tg-header-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        background: linear-gradient(135deg, rgba(7, 24, 49, 0.92) 0%, rgba(13, 40, 77, 0.95) 100%) !important;
+        color: #ffffff !important;
+        font-weight: 800 !important;
+        font-size: 14px !important;
+        line-height: 1;
+        padding: 10px 22px !important;
+        border-radius: 999px !important;
+        border: 1.5px solid rgba(0, 210, 255, 0.65) !important;
+        text-decoration: none !important;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+        position: relative;
+        overflow: hidden;
+        z-index: 10;
+        white-space: nowrap;
+        animation: tgPulseGlow 3.5s infinite ease-in-out;
+        backdrop-filter: blur(8px);
+      }
+      .ugeen-tg-header-btn:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+        transition: left 0.75s ease;
+      }
+      .ugeen-tg-header-btn:hover:before {
+        left: 100%;
+      }
+      .ugeen-tg-header-btn .tg-live-dot {
+        width: 8px;
+        height: 8px;
+        background: #00ff88;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #00ff88;
+        display: inline-block;
+        animation: tgDotBlink 1.8s infinite ease-in-out;
+      }
+      .ugeen-tg-header-btn i {
+        font-size: 17px;
+        color: #00d2ff;
+        filter: drop-shadow(0 0 5px rgba(0, 210, 255, 0.8));
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .ugeen-tg-header-btn span:last-child {
+        letter-spacing: 0.2px;
+        text-shadow: 0 0 10px rgba(0, 210, 255, 0.4);
+      }
+      .ugeen-tg-header-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        background: linear-gradient(135deg, rgba(12, 36, 74, 0.96) 0%, rgba(18, 56, 108, 0.98) 100%) !important;
+        border-color: #00f2fe !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 35px rgba(0, 210, 255, 0.9), 0 0 55px rgba(0, 136, 204, 0.6), inset 0 0 20px rgba(0, 210, 255, 0.5) !important;
+      }
+      .ugeen-tg-header-btn:hover i {
+        transform: scale(1.2) rotate(-12deg);
+        color: #ffffff;
+      }
+
+      @media (max-width: 991.98px) {
+        .header-wrapper {
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 12px !important;
+          padding: 15px 10px !important;
+        }
+        .header-wrapper .logo {
+          margin: 0 auto !important;
+          text-align: center !important;
+        }
+        .header-right {
+          width: 100% !important;
+          display: flex !important;
+          flex-direction: row !important;
+          flex-wrap: wrap !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 10px !important;
+        }
+        .ugeen-tg-header-btn,
+        .header-right .header-button {
+          margin: 0 !important;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .ugeen-tg-header-btn {
+          font-size: 13px !important;
+          padding: 9px 16px !important;
+          gap: 7px;
+        }
+        .ugeen-tg-header-btn i {
+          font-size: 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header-wrapper {
+          gap: 10px !important;
+          padding: 12px 6px !important;
+        }
+        .header-right {
+          flex-direction: column !important;
+          gap: 8px !important;
+          width: 100% !important;
+        }
+        .ugeen-tg-header-btn {
+          width: 100% !important;
+          max-width: 320px !important;
+          font-size: 12px !important;
+          padding: 10px 14px !important;
+          text-align: center !important;
+        }
+        .header-right .header-button {
+          width: 100% !important;
+          max-width: 320px !important;
+          text-align: center !important;
+          padding: 9px 14px !important;
+          font-size: 13px !important;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* UGEEN sponsor local logo fix - images only, keeps Owl Carousel movement */
+      .sponsor-slider-3 .sponsor-thumb img[src^="assets/images/sponsors/"] {
+        max-height: 78px;
+        max-width: 220px;
+        width: auto !important;
+        object-fit: contain;
+        filter: drop-shadow(0 0 12px rgba(255,255,255,.16));
+      }
+      @media (max-width: 575.98px) {
+        .sponsor-slider-3 .sponsor-thumb img[src^="assets/images/sponsors/"] {
+          max-height: 58px;
+          max-width: 165px;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* UGEEN sponsor text-logo fallback - keeps Owl Carousel movement, no external/local images */
+      .ugeen-sponsor-text-logos .sponsor-thumb {
+        min-height: 92px;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ugeen-sponsor-logo {
+        min-width: 180px;
+        min-height: 74px;
+        padding: 10px 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(139, 92, 246, .22);
+        background: rgba(8, 10, 38, .24);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 2px;
+        filter: drop-shadow(0 0 12px rgba(255,255,255,.10));
+      }
+
+      .ugeen-sponsor-logo strong {
+        display: block;
+        line-height: 1;
+        font-weight: 950;
+        letter-spacing: .4px;
+      }
+
+      .ugeen-sponsor-logo small {
+        display: block;
+        margin-top: 3px;
+        line-height: 1;
+        font-size: 16px;
+        font-weight: 800;
+        color: rgba(255,255,255,.88);
+      }
+
+      .ugeen-logo-sports strong {
+        font-size: 42px;
+        color: #ffffff;
+        font-weight: 500;
+        letter-spacing: -1px;
+        text-shadow: 0 0 18px rgba(255,255,255,.22);
+      }
+
+      .ugeen-logo-family strong {
+        font-size: 44px;
+        color: #ff1919;
+        text-transform: uppercase;
+        text-shadow: 0 0 20px rgba(255,25,25,.32);
+      }
+
+      .ugeen-logo-drama strong {
+        font-size: 48px;
+        color: #ff2a22;
+        text-transform: lowercase;
+        text-shadow: 0 0 20px rgba(255,42,34,.34);
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+
+      .ugeen-logo-ent {
+        position: relative;
+        flex-direction: row;
+        gap: 7px;
+      }
+
+      .ugeen-logo-ent strong {
+        font-size: 41px;
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(255,255,255,.20);
+      }
+
+      .ugeen-logo-ent i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-top: -16px;
+      }
+      .ugeen-logo-ent i:nth-of-type(1) { background: #21d69c; }
+      .ugeen-logo-ent i:nth-of-type(2) { background: #2cc7ff; }
+      .ugeen-logo-ent i:nth-of-type(3) { background: #5975ff; }
+
+      .ugeen-logo-news strong {
+        font-size: 42px;
+        color: #ffffff;
+        text-shadow: 0 0 18px rgba(255,255,255,.20);
+      }
+
+      .ugeen-logo-kids strong {
+        font-size: 46px;
+        color: #ffe56d;
+        text-shadow: 0 0 20px rgba(255,229,109,.28);
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-sponsor-logo {
+          min-width: 145px;
+          min-height: 62px;
+          padding: 8px 12px;
+          border-radius: 15px;
+        }
+
+        .ugeen-logo-sports strong,
+        .ugeen-logo-news strong {
+          font-size: 34px;
+        }
+
+        .ugeen-logo-family strong,
+        .ugeen-logo-ent strong {
+          font-size: 35px;
+        }
+
+        .ugeen-logo-drama strong,
+        .ugeen-logo-kids strong {
+          font-size: 38px;
+        }
+
+        .ugeen-sponsor-logo small {
+          font-size: 13px;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* UGEEN advance features visual refresh - scoped to this section only */
+      .advance-feature-section .advance-feature-thumb {
+        position: relative;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .advance-feature-section .ugeen-feature-visual {
+        display: block;
+        border-radius: 26px;
+        filter:
+          drop-shadow(0 24px 58px rgba(76, 29, 149, .30))
+          drop-shadow(0 0 28px rgba(139, 92, 246, .16));
+        transition: transform .25s ease, filter .25s ease;
+      }
+
+      .advance-feature-section .ugeen-feature-visual:hover {
+        transform: translateY(-2px);
+        filter:
+          drop-shadow(0 28px 64px rgba(76, 29, 149, .34))
+          drop-shadow(0 0 34px rgba(96, 165, 250, .18));
+      }
+
+      .advance-feature-section .section-header .cate {
+        color: #ffad32 !important;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: .2px;
+        line-height: 1.7;
+        text-shadow: 0 0 18px rgba(255, 173, 50, .14);
+      }
+
+      .advance-feature-section .section-header .title {
+        color: #ffffff !important;
+        font-size: clamp(30px, 3vw, 46px);
+        line-height: 1.32;
+        font-weight: 950;
+        letter-spacing: .1px;
+        text-shadow: 0 0 22px rgba(129, 140, 248, .26);
+      }
+
+      .advance-feature-section .section-header p {
+        color: rgba(238, 244, 255, .82) !important;
+        font-size: 16px;
+        line-height: 2;
+        font-weight: 600;
+        max-width: 560px;
+      }
+
+      @media (max-width: 991.98px) {
+        .advance-feature-section .ugeen-feature-visual {
+          width: 94% !important;
+          border-radius: 20px;
+        }
+
+        .advance-feature-section .section-header {
+          text-align: center;
+        }
+
+        .advance-feature-section .section-header .cate {
+          font-size: 15px;
+        }
+
+        .advance-feature-section .section-header .title {
+          font-size: 30px;
+        }
+
+        .advance-feature-section .section-header p {
+          margin-left: auto;
+          margin-right: auto;
+          font-size: 14px;
+          line-height: 1.9;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .advance-feature-section .advance-feature-item {
+          padding-top: 36px !important;
+          padding-bottom: 36px !important;
+        }
+
+        .advance-feature-section .section-header .title {
+          font-size: 25px;
+        }
+
+        .advance-feature-section .section-header p {
+          font-size: 13px;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* UGEEN pricing heading color polish only */
+      .pricing-section .section-header .cate {
+        color: #ffad32 !important;
+        font-weight: 900;
+        text-shadow: 0 0 18px rgba(255, 173, 50, .18);
+      }
+
+      .pricing-section .section-header .title {
+        color: transparent !important;
+        background: linear-gradient(90deg, #ffffff 0%, #dbeafe 35%, #68d7ff 62%, #c03cff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        text-shadow: 0 0 24px rgba(95, 165, 250, .25), 0 0 38px rgba(168, 85, 247, .18);
+        filter: drop-shadow(0 0 10px rgba(129, 140, 248, .18));
+      }
+
+      .pricing-section .section-header p {
+        color: rgba(235, 242, 255, .82) !important;
+      }
+    </style>
+
+
+
+    <style>
+      /* UGEEN proposal 6 pricing cards - visual only, keeps original form IDs and actions */
+      .pricing-section.ugeen-pricing-v6 {
+        position: relative;
+        overflow: hidden;
+        background-color: #050914;
+      }
+
+      .pricing-section.ugeen-pricing-v6:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 17% 50%, rgba(20, 184, 166, .18), transparent 34%),
+          radial-gradient(circle at 84% 50%, rgba(124, 58, 237, .22), transparent 36%),
+          linear-gradient(180deg, rgba(3, 7, 18, .22), rgba(3, 7, 18, .84));
+        z-index: 0;
+      }
+
+      .pricing-section.ugeen-pricing-v6 > .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .pricing-section.ugeen-pricing-v6 > .top-shape,
+      .pricing-section.ugeen-pricing-v6 > .bottom-shape,
+      .pricing-section.ugeen-pricing-v6 > [class^="ball-"] {
+        display: none !important;
+      }
+
+      .ugeen-pricing-v6 .section-header {
+        max-width: 850px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 34px;
+      }
+
+      .ugeen-pricing-v6 .section-header .cate {
+        color: #22e6d2 !important;
+        font-size: 17px;
+        font-weight: 900;
+        letter-spacing: .3px;
+        margin-bottom: 7px;
+        text-shadow: 0 0 18px rgba(34, 230, 210, .22);
+      }
+
+      .ugeen-pricing-v6 .section-header .title {
+        color: #ffffff !important;
+        font-size: clamp(34px, 4vw, 56px);
+        line-height: 1.25;
+        font-weight: 950;
+        letter-spacing: .2px;
+        margin-bottom: 8px;
+        text-shadow: 0 0 24px rgba(255,255,255,.12), 0 0 42px rgba(129,140,248,.20);
+      }
+
+      .ugeen-pricing-v6 .section-header p {
+        color: rgba(236, 244, 255, .76) !important;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.8;
+      }
+
+      .ugeen-pricing-grid-v6 {
+        direction: rtl;
+        align-items: stretch;
+      }
+
+      .ugeen-pricing-grid-v6 > [class*="col-"] {
+        display: flex;
+      }
+
+      .ugeen-plan-card {
+        direction: rtl;
+        text-align: right;
+        width: 100%;
+        min-height: 760px;
+        border-radius: 34px;
+        padding: 40px 46px 36px;
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        isolation: isolate;
+        box-shadow: 0 30px 90px rgba(0,0,0,.44), inset 0 0 0 1px rgba(255,255,255,.035);
+        transition: transform .22s ease, box-shadow .22s ease;
+      }
+
+      .ugeen-plan-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .ugeen-plan-card:before,
+      .ugeen-plan-card:after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .ugeen-plan-card:before {
+        inset: 0;
+        opacity: .92;
+      }
+
+      .ugeen-plan-card:after {
+        width: 540px;
+        height: 540px;
+        border-radius: 50%;
+        top: -280px;
+        opacity: .34;
+        filter: blur(2px);
+      }
+
+      .ugeen-plan-visitor {
+        border: 1px solid rgba(45, 243, 226, .38);
+        background: linear-gradient(180deg, rgba(3, 27, 33, .93), rgba(4, 13, 26, .95));
+        box-shadow: 0 0 0 1px rgba(45,243,226,.08), 0 30px 90px rgba(0,0,0,.46), 0 0 48px rgba(20,184,166,.14), inset 0 0 55px rgba(20,184,166,.055);
+      }
+
+      .ugeen-plan-visitor:before {
+        background:
+          radial-gradient(circle at 79% 18%, rgba(34, 211, 238, .20), transparent 34%),
+          radial-gradient(circle at 16% 88%, rgba(20, 184, 166, .16), transparent 38%),
+          linear-gradient(135deg, rgba(5, 150, 105, .08), transparent 46%);
+      }
+
+      .ugeen-plan-visitor:after {
+        right: -260px;
+        background: radial-gradient(circle, rgba(34, 211, 238, .35), transparent 62%);
+      }
+
+      .ugeen-plan-member {
+        border: 1px solid rgba(168, 85, 247, .50);
+        background: linear-gradient(180deg, rgba(22, 11, 50, .94), rgba(9, 8, 29, .96));
+        box-shadow: 0 0 0 1px rgba(168,85,247,.10), 0 30px 90px rgba(0,0,0,.46), 0 0 52px rgba(124,58,237,.18), inset 0 0 55px rgba(124,58,237,.065);
+      }
+
+      .ugeen-plan-member:before {
+        background:
+          radial-gradient(circle at 78% 21%, rgba(124, 58, 237, .26), transparent 34%),
+          radial-gradient(circle at 16% 88%, rgba(59, 130, 246, .12), transparent 36%),
+          linear-gradient(135deg, rgba(139, 92, 246, .09), transparent 48%);
+      }
+
+      .ugeen-plan-member:after {
+        left: -260px;
+        background: radial-gradient(circle, rgba(139, 92, 246, .42), transparent 62%);
+      }
+
+      .ugeen-plan-top {
+        min-height: 250px;
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, .85fr) minmax(260px, 1.15fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .ugeen-plan-kicker {
+        font-size: 17px;
+        line-height: 1.6;
+        font-weight: 800;
+        color: rgba(241,245,255,.82);
+        margin: 8px 0 0;
+      }
+
+      .ugeen-plan-card .cate {
+        margin: 0;
+        font-size: 43px;
+        line-height: 1.14;
+        font-weight: 950;
+        letter-spacing: .2px;
+      }
+
+      .ugeen-plan-visitor .cate {
+        color: #27e7dc !important;
+        text-shadow: 0 0 24px rgba(34, 211, 238, .32);
+      }
+
+      .ugeen-plan-member .cate {
+        color: #d5b6ff !important;
+        text-shadow: 0 0 26px rgba(168, 85, 247, .35);
+      }
+
+      .ugeen-plan-visual {
+        position: relative;
+        min-height: 230px;
+        border-radius: 28px;
+        overflow: hidden;
+      }
+
+      .ugeen-plan-visual:before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 22px;
+        width: 72%;
+        height: 36px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        filter: blur(1px);
+      }
+
+      .visitor-media-stage:before {
+        background: radial-gradient(ellipse, rgba(34, 211, 238, .40), transparent 70%);
+      }
+
+      .member-media-stage:before {
+        background: radial-gradient(ellipse, rgba(168, 85, 247, .44), transparent 70%);
+      }
+
+      .visitor-screen {
+        position: absolute;
+        width: 260px;
+        height: 144px;
+        right: 34px;
+        top: 44px;
+        border-radius: 18px;
+        border: 1px solid rgba(103, 232, 249, .42);
+        background:
+          radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .16), transparent 35%),
+          linear-gradient(180deg, rgba(8, 47, 73, .76), rgba(2, 6, 23, .86));
+        box-shadow: 0 0 32px rgba(34, 211, 238, .18), inset 0 0 0 1px rgba(255,255,255,.035);
+      }
+
+      .visitor-screen:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+        transform: skewX(-12deg) translateX(-40%);
+      }
+
+      .visitor-play {
+        position: absolute;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(103,232,249,.45);
+        background: rgba(14, 165, 233, .08);
+        box-shadow: 0 0 28px rgba(34,211,238,.18);
+      }
+
+      .visitor-play:before {
+        content: '';
+        position: absolute;
+        left: 29px;
+        top: 21px;
+        border-top: 15px solid transparent;
+        border-bottom: 15px solid transparent;
+        border-right: 0;
+        border-left: 22px solid #dffcff;
+        filter: drop-shadow(0 0 12px rgba(34,211,238,.8));
+      }
+
+      .visitor-pass {
+        position: absolute;
+        width: 150px;
+        height: 86px;
+        right: 222px;
+        top: 90px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #eaffff;
+        background: linear-gradient(135deg, rgba(45, 212, 191, .78), rgba(14, 116, 144, .55));
+        border: 1px solid rgba(204, 251, 241, .38);
+        box-shadow: 0 0 26px rgba(20,184,166,.32), inset 0 0 16px rgba(255,255,255,.08);
+        transform: rotate(-3deg);
+      }
+
+      .visitor-pass strong {
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 950;
+      }
+
+      .visitor-pass small {
+        font-size: 11px;
+        font-weight: 900;
+        opacity: .86;
+      }
+
+      .member-devices {
+        position: absolute;
+        width: 315px;
+        height: 180px;
+        right: 20px;
+        top: 38px;
+      }
+
+      .member-monitor,
+      .member-tablet,
+      .member-phone {
+        position: absolute;
+        border: 1px solid rgba(196, 181, 253, .30);
+        background: linear-gradient(180deg, rgba(30, 27, 75, .88), rgba(3, 7, 18, .92));
+        box-shadow: 0 0 28px rgba(139,92,246,.20), inset 0 0 0 1px rgba(255,255,255,.035);
+      }
+
+      .member-monitor {
+        width: 225px;
+        height: 130px;
+        right: 40px;
+        top: 5px;
+        border-radius: 16px;
+      }
+
+      .member-tablet {
+        width: 120px;
+        height: 82px;
+        right: 0;
+        top: 94px;
+        border-radius: 13px;
+        transform: rotate(-4deg);
+      }
+
+      .member-phone {
+        width: 54px;
+        height: 100px;
+        right: 235px;
+        top: 78px;
+        border-radius: 16px;
+      }
+
+      .member-monitor:before,
+      .member-tablet:before,
+      .member-phone:before {
+        content: '';
+        position: absolute;
+        inset: 12px;
+        border-radius: 9px;
+        background:
+          linear-gradient(90deg, rgba(168,85,247,.42) 0 28%, transparent 28% 34%, rgba(59,130,246,.36) 34% 66%, transparent 66% 72%, rgba(168,85,247,.34) 72%),
+          linear-gradient(180deg, rgba(255,255,255,.08), transparent);
+        opacity: .7;
+      }
+
+      .member-shield {
+        position: absolute;
+        width: 74px;
+        height: 86px;
+        left: 22px;
+        top: 28px;
+        clip-path: polygon(50% 0, 94% 18%, 86% 72%, 50% 100%, 14% 72%, 6% 18%);
+        background: linear-gradient(180deg, rgba(168,85,247,.72), rgba(67,56,202,.54));
+        border: 1px solid rgba(255,255,255,.15);
+        box-shadow: 0 0 30px rgba(168,85,247,.35);
+      }
+
+      .member-shield:before {
+        content: '✓';
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #dffcff;
+        font-size: 34px;
+        font-weight: 950;
+        text-shadow: 0 0 16px rgba(255,255,255,.45);
+      }
+
+      .ugeen-plan-price {
+        margin: 16px 0 0;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(226, 232, 240, .10);
+      }
+
+      .ugeen-plan-price .title {
+        color: #fff !important;
+        font-size: 58px;
+        line-height: 1;
+        font-weight: 950;
+        margin: 0;
+        text-shadow: 0 0 26px rgba(255,255,255,.20);
+      }
+
+      .ugeen-plan-price .title sup {
+        top: -18px;
+        font-size: 30px;
+        margin-left: 3px;
+      }
+
+      .ugeen-plan-price .info {
+        display: block;
+        margin-top: 5px;
+        font-size: 18px;
+        line-height: 1.5;
+        font-weight: 900;
+      }
+
+      .ugeen-plan-visitor .ugeen-plan-price .info {
+        color: #22e6d2;
+      }
+
+      .ugeen-plan-member .ugeen-plan-price .info {
+        color: #c084fc;
+      }
+
+      .ugeen-plan-card .pricing-content-3 {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .ugeen-plan-card .pricing-content-3 li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 38px;
+        padding: 5px 0;
+        color: rgba(241,245,255,.88);
+        font-size: 17px;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .ugeen-plan-card .pricing-content-3 li:before {
+        content: '✓';
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 22px;
+        font-size: 12px;
+        font-weight: 950;
+      }
+
+      .ugeen-plan-visitor .pricing-content-3 li:before {
+        color: #ccfbf1;
+        border: 1px solid rgba(45, 212, 191, .62);
+        background: rgba(20,184,166,.10);
+      }
+
+      .ugeen-plan-member .pricing-content-3 li:before {
+        color: #ede9fe;
+        border: 1px solid rgba(168,85,247,.60);
+        background: rgba(124,58,237,.13);
+      }
+
+      .ugeen-visitor-form {
+        margin-top: 22px;
+      }
+
+      .ugeen-field-label {
+        display: block;
+        margin: 0 0 7px;
+        font-size: 14px;
+        font-weight: 900;
+        color: #24e6d3;
+        text-align: center;
+        letter-spacing: .1px;
+      }
+
+      .ugeen-plan-visitor #code,
+      .ugeen-plan-visitor #select {
+        width: 100%;
+        min-height: 54px;
+        border-radius: 13px !important;
+        border: 1px solid rgba(103, 232, 249, .55) !important;
+        background: linear-gradient(180deg, #ffffff, #eef7fb) !important;
+        color: #1f2937 !important;
+        text-align: center;
+        font-size: 18px !important;
+        line-height: 1.4;
+        font-weight: 900 !important;
+        letter-spacing: .2px !important;
+        box-shadow: 0 12px 30px rgba(0,0,0,.18), 0 0 0 1px rgba(255,255,255,.25) inset, 0 0 22px rgba(34,211,238,.10);
+      }
+
+      .ugeen-plan-visitor #code::placeholder {
+        color: #667085;
+        opacity: 1;
+      }
+
+      .ugeen-plan-visitor #select {
+        appearance: auto;
+        -webkit-appearance: menulist;
+        cursor: pointer;
+        margin-bottom: 14px !important;
+      }
+
+      .ugeen-plan-visitor #snd.get-button {
+        width: 100%;
+        min-height: 58px;
+        border: 0 !important;
+        border-radius: 16px !important;
+        padding: 0 28px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between !important;
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #22e6d2 0%, #0ea5e9 100%) !important;
+        box-shadow: 0 16px 38px rgba(14,165,233,.24), 0 0 28px rgba(45,212,191,.22);
+        font-size: 20px;
+        font-weight: 950;
+        text-decoration: none !important;
+      }
+
+      .ugeen-plan-visitor #snd.get-button:hover,
+      .ugeen-plan-visitor #snd.get-button:focus {
+        color: #fff !important;
+        transform: translateY(-1px);
+        box-shadow: 0 20px 44px rgba(14,165,233,.28), 0 0 34px rgba(45,212,191,.28);
+      }
+
+      .ugeen-member-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .ugeen-member-actions .transparent-button {
+        min-height: 58px;
+        width: 100%;
+        border-radius: 16px !important;
+        border: 1px solid rgba(168, 85, 247, .72) !important;
+        background: rgba(30, 27, 75, .34) !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 22px rgba(124,58,237,.14), inset 0 0 0 1px rgba(255,255,255,.035);
+        font-size: 19px;
+        font-weight: 950;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between !important;
+        padding: 0 28px !important;
+        text-decoration: none !important;
+      }
+
+      .ugeen-member-actions .transparent-button:hover,
+      .ugeen-member-actions .transparent-button:focus {
+        background: linear-gradient(135deg, rgba(124,58,237,.72), rgba(37,99,235,.58)) !important;
+        border-color: rgba(96,165,250,.88) !important;
+        color: #fff !important;
+      }
+
+      @media (max-width: 1199.98px) {
+        .ugeen-plan-card {
+          padding: 34px 30px 32px;
+        }
+        .ugeen-plan-top {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+        .ugeen-plan-visual {
+          min-height: 210px;
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .ugeen-pricing-grid-v6 > [class*="col-"] + [class*="col-"] {
+          margin-top: 26px;
+        }
+        .ugeen-plan-card {
+          min-height: auto;
+          max-width: 620px;
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .ugeen-plan-card .cate,
+        .ugeen-plan-kicker,
+        .ugeen-plan-price {
+          text-align: center;
+        }
+        .ugeen-plan-visual {
+          margin-top: 10px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-pricing-v6 .section-header .title {
+          font-size: 32px;
+        }
+        .ugeen-pricing-v6 .section-header p {
+          font-size: 14px;
+        }
+        .ugeen-plan-card {
+          border-radius: 24px;
+          padding: 28px 18px 24px;
+        }
+        .ugeen-plan-card .cate {
+          font-size: 34px;
+        }
+        .ugeen-plan-kicker {
+          font-size: 14px;
+        }
+        .ugeen-plan-visual {
+          min-height: 180px;
+        }
+        .visitor-screen {
+          width: 210px;
+          height: 120px;
+          right: 6px;
+          top: 36px;
+        }
+        .visitor-pass {
+          width: 122px;
+          height: 72px;
+          right: 160px;
+          top: 80px;
+        }
+        .visitor-pass strong {
+          font-size: 24px;
+        }
+        .member-devices {
+          right: -6px;
+          transform: scale(.86);
+          transform-origin: top right;
+        }
+        .member-shield {
+          left: 8px;
+          transform: scale(.86);
+          transform-origin: top left;
+        }
+        .ugeen-plan-price .title {
+          font-size: 48px;
+        }
+        .ugeen-plan-card .pricing-content-3 li {
+          font-size: 14px;
+          min-height: 32px;
+        }
+        .ugeen-plan-visitor #code,
+        .ugeen-plan-visitor #select,
+        .ugeen-plan-visitor #snd.get-button,
+        .ugeen-member-actions .transparent-button {
+          min-height: 50px;
+          font-size: 16px !important;
+          border-radius: 13px !important;
+        }
+      }
+    </style>
+
+
+
+    <style>
+
+      /* UGEEN package select polish - CSS only, keeps native select untouched */
+      .ugeen-plan-visitor #select {
+        min-height: 56px !important;
+        border-radius: 15px !important;
+        border: 1px solid rgba(34, 211, 238, .68) !important;
+        background:
+          linear-gradient(180deg, #ffffff 0%, #eefbff 100%) !important;
+        color: #132238 !important;
+        text-align: center;
+        font-size: 17px !important;
+        line-height: 1.45 !important;
+        font-weight: 900 !important;
+        letter-spacing: .15px !important;
+        cursor: pointer;
+        box-shadow:
+          0 12px 30px rgba(0,0,0,.18),
+          0 0 0 1px rgba(255,255,255,.35) inset,
+          0 0 24px rgba(34,211,238,.12);
+      }
+
+      .ugeen-plan-visitor #select:focus {
+        outline: none !important;
+        border-color: rgba(34, 211, 238, .92) !important;
+        box-shadow:
+          0 0 0 3px rgba(34,211,238,.18),
+          0 14px 34px rgba(0,0,0,.20),
+          0 0 28px rgba(34,211,238,.16) !important;
+      }
+
+      .ugeen-plan-visitor #select option {
+        color: #111827;
+        background: #ffffff;
+        font-weight: 800;
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-plan-visitor #select {
+          min-height: 52px !important;
+          font-size: 15px !important;
+          border-radius: 13px !important;
+        }
+      }
+
+    </style>
+
+
+    <style>
+      /* UGEEN modern FAQ refresh - visual only */
+      .faq-section.ugeen-modern-faq {
+        position: relative;
+        overflow: hidden;
+        direction: rtl;
+        padding-top: 78px !important;
+        padding-bottom: 78px;
+        background:
+          radial-gradient(circle at 12% 10%, rgba(34, 211, 238, .10), transparent 28%),
+          radial-gradient(circle at 88% 18%, rgba(168, 85, 247, .12), transparent 30%),
+          linear-gradient(180deg, rgba(7, 10, 27, .06), rgba(7, 10, 27, .20));
+      }
+
+      .ugeen-modern-faq:before,
+      .ugeen-modern-faq:after {
+        content: '';
+        position: absolute;
+        border-radius: 999px;
+        pointer-events: none;
+        opacity: .55;
+        filter: blur(.2px);
+      }
+
+      .ugeen-modern-faq:before {
+        width: 280px;
+        height: 280px;
+        right: -145px;
+        top: 55px;
+        border: 1px solid rgba(139, 92, 246, .20);
+        box-shadow: 0 0 90px rgba(139, 92, 246, .12) inset;
+      }
+
+      .ugeen-modern-faq:after {
+        width: 180px;
+        height: 180px;
+        left: -90px;
+        bottom: 18px;
+        border: 1px solid rgba(34, 211, 238, .16);
+        box-shadow: 0 0 70px rgba(34, 211, 238, .10) inset;
+      }
+
+      .ugeen-faq-head {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto 34px;
+        text-align: center;
+      }
+
+      .ugeen-faq-kicker {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 28px;
+        padding: 3px 16px;
+        margin-bottom: 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(168, 85, 247, .48);
+        color: #c084fc;
+        background: rgba(88, 28, 135, .22);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: .5px;
+        box-shadow: 0 0 20px rgba(168, 85, 247, .14);
+      }
+
+      .ugeen-faq-title {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(34px, 5vw, 64px);
+        line-height: 1.18;
+        font-weight: 950;
+        letter-spacing: .2px;
+        text-shadow: 0 0 24px rgba(255,255,255,.10), 0 0 34px rgba(139, 92, 246, .18);
+      }
+
+      .ugeen-faq-subtitle {
+        margin: 13px auto 0;
+        max-width: 620px;
+        color: rgba(226, 232, 255, .72);
+        font-size: 17px;
+        line-height: 1.9;
+        font-weight: 700;
+      }
+
+      .ugeen-faq-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 20px;
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      .ugeen-faq-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        border: 1px solid rgba(129, 140, 248, .20);
+        background: linear-gradient(180deg, rgba(11, 16, 42, .78), rgba(9, 13, 35, .58));
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.025), 0 18px 48px rgba(0,0,0,.14);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+      }
+
+      .ugeen-faq-card[open] {
+        border-color: rgba(168, 85, 247, .62);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.035), 0 22px 58px rgba(0,0,0,.20), 0 0 34px rgba(124, 58, 237, .12);
+      }
+
+      .ugeen-faq-card:hover {
+        transform: translateY(-1px);
+        border-color: rgba(96, 165, 250, .34);
+      }
+
+      .ugeen-faq-card summary {
+        list-style: none;
+        cursor: pointer;
+        min-height: 78px;
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr) 38px;
+        gap: 15px;
+        align-items: center;
+        padding: 14px 18px;
+        color: #ffffff;
+        font-size: 18px;
+        line-height: 1.55;
+        font-weight: 900;
+      }
+
+      .ugeen-faq-card summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .ugeen-faq-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #c4b5fd;
+        border: 1px solid rgba(139, 92, 246, .30);
+        background: rgba(88, 28, 135, .20);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.035), 0 0 20px rgba(139,92,246,.10);
+      }
+
+      .ugeen-faq-card:nth-child(2) .ugeen-faq-icon,
+      .ugeen-faq-card:nth-child(4) .ugeen-faq-icon {
+        color: #22d3ee;
+        border-color: rgba(34, 211, 238, .30);
+        background: rgba(8, 145, 178, .14);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.035), 0 0 20px rgba(34,211,238,.08);
+      }
+
+      .ugeen-faq-card:nth-child(5) .ugeen-faq-icon {
+        color: #facc15;
+        border-color: rgba(250, 204, 21, .28);
+        background: rgba(161, 98, 7, .14);
+      }
+
+      .ugeen-faq-plus {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        justify-self: end;
+        color: #ffffff;
+        background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.08);
+        transition: transform .2s ease, background .2s ease;
+      }
+
+      .ugeen-faq-card[open] .ugeen-faq-plus {
+        transform: rotate(45deg);
+        background: linear-gradient(135deg, #8b5cf6, #4f7cff);
+        box-shadow: 0 0 20px rgba(139,92,246,.24);
+      }
+
+      .ugeen-faq-answer {
+        margin: -3px 87px 18px 54px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(148, 163, 184, .12);
+        color: rgba(226, 232, 255, .76);
+        font-size: 15px;
+        line-height: 2;
+        font-weight: 600;
+      }
+
+      .ugeen-faq-answer a {
+        color: #22d3ee !important;
+        font-weight: 900;
+        text-decoration: none !important;
+      }
+
+      @media (max-width: 991.98px) {
+        .faq-section.ugeen-modern-faq {
+          padding-top: 56px !important;
+          padding-bottom: 58px;
+        }
+
+        .ugeen-faq-grid {
+          grid-template-columns: 1fr;
+          max-width: 720px;
+          gap: 12px;
+        }
+
+        .ugeen-faq-subtitle {
+          font-size: 15px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .faq-section.ugeen-modern-faq {
+          padding-top: 42px !important;
+          padding-bottom: 44px;
+        }
+
+        .ugeen-faq-head {
+          margin-bottom: 22px;
+        }
+
+        .ugeen-faq-title {
+          font-size: 34px;
+        }
+
+        .ugeen-faq-subtitle {
+          font-size: 13px;
+          line-height: 1.8;
+        }
+
+        .ugeen-faq-card {
+          border-radius: 18px;
+        }
+
+        .ugeen-faq-card summary {
+          min-height: 66px;
+          grid-template-columns: 44px minmax(0, 1fr) 30px;
+          gap: 10px;
+          padding: 11px 12px;
+          font-size: 14px;
+          line-height: 1.55;
+        }
+
+        .ugeen-faq-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 13px;
+          font-size: 13px;
+        }
+
+        .ugeen-faq-plus {
+          width: 28px;
+          height: 28px;
+          font-size: 12px;
+        }
+
+        .ugeen-faq-answer {
+          margin: -2px 66px 14px 12px;
+          font-size: 13px;
+          line-height: 1.85;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* UGEEN modern CTA trial section - visual only */
+      .trial-section.ugeen-modern-trial {
+        position: relative;
+        overflow: hidden;
+        padding-top: 80px !important;
+        padding-bottom: 86px !important;
+        background:
+          radial-gradient(circle at 14% 22%, rgba(34, 211, 238, .14), transparent 32%),
+          radial-gradient(circle at 88% 74%, rgba(168, 85, 247, .16), transparent 34%);
+      }
+
+      .trial-section.ugeen-modern-trial:before {
+        content: '';
+        position: absolute;
+        inset: 10% auto auto -14%;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(56, 189, 248, .18), transparent 64%);
+        pointer-events: none;
+      }
+
+      .trial-section.ugeen-modern-trial:after {
+        content: '';
+        position: absolute;
+        right: -10%;
+        bottom: -24%;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(139, 92, 246, .18), transparent 66%);
+        pointer-events: none;
+      }
+
+      .ugeen-cta-wrapper {
+        position: relative;
+        z-index: 1;
+        direction: rtl;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(290px, .82fr);
+        gap: 34px;
+        align-items: center;
+        padding: 46px 54px;
+        border-radius: 30px;
+        border: 1px solid rgba(139, 92, 246, .48);
+        background:
+          linear-gradient(135deg, rgba(12, 18, 44, .94), rgba(18, 12, 45, .93)),
+          radial-gradient(circle at 0% 100%, rgba(56, 189, 248, .22), transparent 38%),
+          radial-gradient(circle at 100% 0%, rgba(217, 70, 239, .20), transparent 36%);
+        box-shadow:
+          inset 0 0 0 1px rgba(255,255,255,.035),
+          0 28px 80px rgba(0,0,0,.34),
+          0 0 44px rgba(124, 58, 237, .20);
+        overflow: hidden;
+      }
+
+      .ugeen-cta-wrapper:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(120deg, transparent 0%, rgba(255,255,255,.045) 45%, transparent 72%),
+          repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 13px);
+        opacity: .55;
+        pointer-events: none;
+      }
+
+      .ugeen-cta-wrapper:after {
+        content: '';
+        position: absolute;
+        left: -90px;
+        bottom: -130px;
+        width: 330px;
+        height: 330px;
+        border-radius: 50%;
+        border: 1px solid rgba(96, 165, 250, .22);
+        box-shadow: 0 0 80px rgba(56, 189, 248, .12);
+        pointer-events: none;
+      }
+
+      .ugeen-cta-content,
+      .ugeen-cta-actions {
+        position: relative;
+        z-index: 2;
+      }
+
+      .ugeen-cta-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        color: #36f0d3;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: .2px;
+      }
+
+      .ugeen-cta-kicker:before,
+      .ugeen-cta-kicker:after {
+        content: '';
+        width: 34px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(54, 240, 211, .95), transparent);
+      }
+
+      .ugeen-cta-title {
+        margin: 0;
+        color: #ffffff !important;
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.25;
+        font-weight: 950;
+        letter-spacing: .1px;
+        text-shadow: 0 0 24px rgba(129, 140, 248, .30);
+      }
+
+      .ugeen-cta-title span {
+        color: transparent;
+        background: linear-gradient(90deg, #5bd7ff, #b965ff, #ffffff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 0 10px rgba(139, 92, 246, .22));
+      }
+
+      .ugeen-cta-desc {
+        margin: 18px 0 0;
+        max-width: 560px;
+        color: rgba(234, 242, 255, .82);
+        font-size: 17px;
+        line-height: 1.95;
+        font-weight: 700;
+      }
+
+      .ugeen-cta-actions {
+        padding: 26px;
+        border-radius: 24px;
+        border: 1px solid rgba(148, 163, 184, .18);
+        background: rgba(5, 10, 28, .38);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.025), 0 18px 50px rgba(0,0,0,.18);
+      }
+
+      .ugeen-cta-actions .trial-button {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px;
+      }
+
+      .ugeen-cta-actions .transparent-button {
+        position: relative;
+        width: 100%;
+        min-height: 56px;
+        padding: 0 24px !important;
+        border-radius: 16px !important;
+        border: 1px solid rgba(139, 92, 246, .70) !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff !important;
+        font-size: 18px;
+        font-weight: 950;
+        letter-spacing: .1px;
+        background: rgba(10, 15, 36, .58) !important;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.035), 0 0 22px rgba(124, 58, 237, .12);
+        overflow: hidden;
+      }
+
+      .ugeen-cta-actions .transparent-button:first-child {
+        border-color: rgba(96, 165, 250, .78) !important;
+        background: linear-gradient(135deg, rgba(59, 130, 246, .92), rgba(168, 85, 247, .88)) !important;
+        box-shadow: 0 14px 34px rgba(99, 102, 241, .24), inset 0 0 0 1px rgba(255,255,255,.09);
+      }
+
+      .ugeen-cta-actions .transparent-button:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+        transform: translateX(105%) skewX(-18deg);
+        transition: transform .42s ease;
+      }
+
+      .ugeen-cta-actions .transparent-button:hover:before {
+        transform: translateX(-105%) skewX(-18deg);
+      }
+
+      .ugeen-cta-actions .transparent-button:hover {
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 991.98px) {
+        .trial-section.ugeen-modern-trial {
+          padding-top: 54px !important;
+          padding-bottom: 58px !important;
+        }
+        .ugeen-cta-wrapper {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding: 34px 22px;
+          border-radius: 24px;
+          text-align: center;
+        }
+        .ugeen-cta-desc {
+          margin-left: auto;
+          margin-right: auto;
+          font-size: 15px;
+        }
+        .ugeen-cta-actions {
+          max-width: 440px;
+          width: 100%;
+          margin: 0 auto;
+          padding: 18px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-cta-wrapper {
+          padding: 28px 15px;
+          border-radius: 22px;
+        }
+        .ugeen-cta-title {
+          font-size: 27px;
+        }
+        .ugeen-cta-desc {
+          font-size: 13px;
+          line-height: 1.8;
+        }
+        .ugeen-cta-actions .transparent-button {
+          min-height: 50px;
+          font-size: 15px;
+          border-radius: 14px !important;
+        }
+      }
+    </style>
+
+
+
+    <style>
+      /* UGEEN modern footer - proposal 3, visual only */
+      .ugeen-footer-modern {
+        position: relative;
+        overflow: hidden;
+        direction: rtl;
+        background:
+          radial-gradient(circle at 16% 18%, rgba(34, 211, 238, .10), transparent 28%),
+          radial-gradient(circle at 84% 16%, rgba(168, 85, 247, .16), transparent 30%),
+          linear-gradient(180deg, #070b1a 0%, #0a0f22 48%, #070a16 100%) !important;
+        border-top: 1px solid rgba(139, 92, 246, .24);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+      }
+
+      .ugeen-footer-modern:before,
+      .ugeen-footer-modern:after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+        border-radius: 999px;
+      }
+
+      .ugeen-footer-modern:before {
+        width: 520px;
+        height: 520px;
+        left: -210px;
+        bottom: -285px;
+        background: radial-gradient(circle, rgba(34, 211, 238, .13), transparent 68%);
+        filter: blur(2px);
+      }
+
+      .ugeen-footer-modern:after {
+        width: 640px;
+        height: 640px;
+        right: -250px;
+        top: -360px;
+        background: radial-gradient(circle, rgba(168, 85, 247, .16), transparent 68%);
+        filter: blur(3px);
+      }
+
+      .ugeen-footer-modern .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .ugeen-footer-panel {
+        margin: 0 auto;
+        padding: 58px 0 28px;
+      }
+
+      .ugeen-footer-main {
+        display: grid;
+        grid-template-columns: minmax(230px, .8fr) minmax(420px, 1.3fr);
+        gap: 38px;
+        align-items: center;
+        padding: 30px 34px;
+        border-radius: 28px;
+        border: 1px solid rgba(148, 163, 184, .18);
+        background:
+          linear-gradient(135deg, rgba(15, 23, 42, .72), rgba(8, 13, 31, .52)),
+          radial-gradient(circle at 50% 100%, rgba(124, 58, 237, .16), transparent 52%);
+        box-shadow: 0 26px 80px rgba(0,0,0,.32), inset 0 0 0 1px rgba(255,255,255,.025);
+        backdrop-filter: blur(10px);
+      }
+
+      .ugeen-footer-brand {
+        text-align: right;
+      }
+
+      .ugeen-footer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff !important;
+        text-decoration: none !important;
+        font-size: 34px;
+        line-height: 1;
+        font-weight: 950;
+        letter-spacing: 2px;
+        text-shadow: 0 0 22px rgba(139, 92, 246, .34);
+      }
+
+      .ugeen-footer-mark {
+        width: 38px;
+        height: 42px;
+        border-radius: 10px 10px 18px 18px;
+        background: linear-gradient(180deg, #38bdf8 0%, #7c3aed 76%);
+        position: relative;
+        box-shadow: 0 0 24px rgba(124, 58, 237, .34), 0 0 18px rgba(56,189,248,.16);
+      }
+
+      .ugeen-footer-mark:after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 7px;
+        width: 15px;
+        height: 24px;
+        border-radius: 0 0 12px 12px;
+        border: 5px solid #091021;
+        border-top: 0;
+        transform: translateX(-50%);
+        opacity: .82;
+      }
+
+      .ugeen-footer-text {
+        margin: 16px 0 0;
+        max-width: 340px;
+        color: rgba(226, 232, 255, .78);
+        font-size: 15px;
+        line-height: 1.9;
+        font-weight: 600;
+      }
+
+      .ugeen-footer-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .ugeen-footer-links {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(128px, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .ugeen-footer-links li,
+      .ugeen-footer-social li {
+        list-style: none;
+      }
+
+      .ugeen-footer-links a {
+        min-height: 68px;
+        border-radius: 15px;
+        border: 1px solid rgba(148, 163, 184, .17);
+        background: rgba(8, 13, 31, .42);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        color: rgba(255,255,255,.88) !important;
+        font-size: 15px;
+        font-weight: 900;
+        text-decoration: none !important;
+        transition: .18s ease;
+      }
+
+      .ugeen-footer-links a i {
+        font-size: 18px;
+        color: #a78bfa;
+        text-shadow: 0 0 14px rgba(167,139,250,.36);
+      }
+
+      .ugeen-footer-links a:hover,
+      .ugeen-footer-links a:focus {
+        transform: translateY(-2px);
+        color: #fff !important;
+        border-color: rgba(139, 92, 246, .58);
+        background: rgba(88, 28, 135, .22);
+        box-shadow: 0 12px 26px rgba(0,0,0,.22), 0 0 24px rgba(124,58,237,.16);
+      }
+
+      .ugeen-footer-social {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 0;
+        margin: 0;
+      }
+
+      .ugeen-footer-social a {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1px solid rgba(148, 163, 184, .20);
+        background: rgba(8, 13, 31, .62);
+        color: #fff !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none !important;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.025);
+        transition: .18s ease;
+      }
+
+      .ugeen-footer-social a:hover,
+      .ugeen-footer-social a:focus {
+        transform: translateY(-2px);
+        border-color: rgba(56, 189, 248, .50);
+        box-shadow: 0 0 22px rgba(56, 189, 248, .18), 0 0 26px rgba(168, 85, 247, .14);
+      }
+
+      .ugeen-footer-social .facebook a { color: #c4b5fd !important; }
+      .ugeen-footer-social .twitter a { color: #7dd3fc !important; }
+      .ugeen-footer-social .instagram a { color: #f0abfc !important; }
+      .ugeen-footer-social .youtube a { color: #fb7185 !important; }
+
+      .ugeen-footer-copy {
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(148, 163, 184, .14);
+        text-align: center;
+      }
+
+      .ugeen-footer-copy p {
+        margin: 0;
+        color: rgba(226, 232, 255, .76);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .ugeen-footer-copy a {
+        color: #a78bfa !important;
+        font-weight: 900;
+        text-decoration: none !important;
+      }
+
+      @media (max-width: 991.98px) {
+        .ugeen-footer-panel {
+          padding: 42px 0 22px;
+        }
+
+        .ugeen-footer-main {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 28px 18px;
+          text-align: center;
+        }
+
+        .ugeen-footer-brand {
+          text-align: center;
+        }
+
+        .ugeen-footer-text {
+          margin-left: auto;
+          margin-right: auto;
+          font-size: 14px;
+        }
+
+        .ugeen-footer-links {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .ugeen-footer-modern {
+          border-top-color: rgba(139, 92, 246, .18);
+        }
+
+        .ugeen-footer-main {
+          border-radius: 22px;
+          padding: 24px 14px;
+        }
+
+        .ugeen-footer-logo {
+          font-size: 28px;
+        }
+
+        .ugeen-footer-mark {
+          width: 33px;
+          height: 37px;
+        }
+
+        .ugeen-footer-links {
+          gap: 9px;
+        }
+
+        .ugeen-footer-links a {
+          min-height: 60px;
+          border-radius: 13px;
+          font-size: 13px;
+        }
+
+        .ugeen-footer-social a {
+          width: 42px;
+          height: 42px;
+        }
+
+        .ugeen-footer-copy p {
+          font-size: 13px;
+          line-height: 1.8;
+        }
+      }
+    </style>
+
+
+    <style>
+      /* تصميم نافذة الزائر المبتكرة والفخمة (نظام التبويبات المتناسق بالكامل) */
+      .ugeen-guest-v3-modal .modal-dialog {
+        max-width: 620px !important;
+        margin: 1.5rem auto !important;
+      }
+      .ugeen-guest-v3-modal .modal-body {
+        padding: 24px !important;
+      }
+
+      /* أزرار التبديل الفخمة */
+      .guest-tabs-control {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        background: rgba(15, 23, 42, 0.65);
+        padding: 6px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 20px 0 16px 0;
+      }
+      .guest-tab-btn {
+        background: transparent;
+        border: none;
+        border-radius: 14px;
+        padding: 10px 14px;
+        color: #94a3b8;
+        font-weight: 700;
+        font-size: 0.92rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+      .guest-tab-btn:hover {
+        color: #f8fafc;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .guest-tab-btn.active {
+        color: #ffffff;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.35) 0%, rgba(139, 92, 246, 0.35) 100%);
+        border: 1px solid rgba(139, 92, 246, 0.45);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+      
+      .tab-pill-badge {
+        font-size: 0.7rem;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        font-weight: 800;
+      }
+      .pill-ssl {
+        background: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+      }
+      .pill-std {
+        background: rgba(59, 130, 246, 0.2);
+        color: #60a5fa;
+      }
+
+      /* التبويبات والمحتوى */
+      .guest-tab-pane {
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        animation: fadeInTab 0.25s ease;
+      }
+      .guest-tab-pane.active {
+        display: flex;
+      }
+      @keyframes fadeInTab {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .guest-pane-header {
+        text-align: center;
+        padding: 6px 0;
+      }
+      .guest-pane-badge {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 9999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .badge-ssl {
+        background: rgba(16, 185, 129, 0.16);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+      .badge-std {
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
+        border: 1px solid rgba(59, 130, 246, 0.35);
+      }
+
+      /* الحقول الفخمة الممتدة */
+      .guest-fields-v3 {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .guest-field-row-v3 {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        transition: all 0.2s ease;
+      }
+      .guest-field-row-v3:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+      .field-label-v3 {
+        font-size: 0.82rem;
+        color: #94a3b8;
+        font-weight: 700;
+        min-width: 110px;
+      }
+      .field-val-v3 {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #ffffff;
+        direction: ltr;
+        text-align: left;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: monospace, sans-serif;
+      }
+
+      .copy-btn-v3 {
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+      .copy-btn-ssl {
+        background: rgba(16, 185, 129, 0.2);
+        color: #34d399;
+      }
+      .copy-btn-ssl:hover {
+        background: #10b981;
+        color: #ffffff;
+      }
+      .copy-btn-std {
+        background: rgba(59, 130, 246, 0.2);
+        color: #60a5fa;
+      }
+      .copy-btn-std:hover {
+        background: #3b82f6;
+        color: #ffffff;
+      }
+
+      /* زر التحميل الفخم العريض */
+      .guest-download-btn-v3 {
+        width: 100%;
+        padding: 13px 20px;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 0.96rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 6px;
+        text-decoration: none !important;
+        transition: all 0.25s ease;
+      }
+      .btn-ssl-download {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #ffffff !important;
+        box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+      }
+      .btn-ssl-download:hover {
+        background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+        box-shadow: 0 6px 24px rgba(16, 185, 129, 0.5);
+        transform: translateY(-2px);
+      }
+      .btn-std-download {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: #ffffff !important;
+        box-shadow: 0 4px 18px rgba(59, 130, 246, 0.35);
+      }
+      .btn-std-download:hover {
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+        box-shadow: 0 6px 24px rgba(59, 130, 246, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .guest-expire-bar-v3 {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-top: 8px;
+        text-align: center;
+      }
+      .guest-expire-bar-v3 strong {
+        color: #fbbf24;
+        font-weight: 800;
+        direction: ltr;
+      }
+
+      /* توافق الهاتف الكامل */
+      @media (max-width: 576px) {
+        .ugeen-guest-v3-modal .modal-dialog {
+          margin: 0.5rem !important;
+        }
+        .ugeen-guest-v3-modal .modal-body {
+          padding: 16px !important;
+        }
+        .guest-tabs-control {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+        .guest-field-row-v3 {
+          padding: 10px 12px;
+          gap: 8px;
+        }
+        .field-label-v3 {
+          min-width: 80px;
+          font-size: 0.75rem;
+        }
+        .field-val-v3 {
+          font-size: 0.82rem;
+        }
+        .guest-download-btn-v3 {
+          font-size: 0.88rem;
+          padding: 11px 14px;
+        }
+      }
+    </style>
+</head>
+
+<body>
+    <div id="site-maintenance-banner" style="display:none;position:fixed;inset:0;background:rgba(7,10,20,.94);z-index:99999;padding:20px;align-items:center;justify-content:center;text-align:center;">
+      <div style="max-width:720px;background:#111827;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 24px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45);">
+        <div style="font-size:30px;margin-bottom:14px;">🚧</div>
+        <h2 style="margin:0 0 12px;font-size:28px;color:#fff;">المولد تحت الصيانة</h2>
+        <p id="site-maintenance-text" style="margin:0;font-size:18px;line-height:1.8;color:#d1d5db;">المولد تحت الصيانة حالياً، برجاء المحاولة لاحقاً.</p>
+      </div>
+    </div>
+    <div class="reverse-gear">
+        <!--============= ScrollToTop Section Starts Here =============-->
+        <div class="preloader">
+            <div class="preloader-inner">
+                <div class="preloader-icon">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        <a href="index.html#0" class="scrollToTop"><i class="fas fa-angle-up"></i></a>
+        <div class="overlay"></div>
+        <!--============= ScrollToTop Section Ends Here =============-->
+
+        <!--============= Header Section Starts Here =============-->
+        <header class="header-section">
+            <div class="container">
+                <div class="header-wrapper">
+                    <div class="logo">
+                        <a href="index.html" class="ugeen-home-logo-text">UGEEN</a>
+                    </div>
+                    <ul class="menu">
+                    </ul>
+                    <div class="header-right d-flex align-items-center gap-2">
+                      <a href="https://t.me/UGEENIPTV" target="_blank" class="ugeen-tg-header-btn">
+                        <span class="tg-live-dot"></span>
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>انضم إلى قناتنا الرسمية على تيليجرام</span>
+                      </a>
+                      <a href="index.html#" class="header-button d-inline-blockk navActionDownload d-none">تحميل كود الزائر <i class="fas fa-download pr-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--============= Header Section Ends Here =============-->
+
+        <!--============= Banner Section Starts Here =============-->
+
+
+        <section class="banner-14 oh bg_img pos-rel" data-background="assets/images/banner/banner-bg-14.jpg">
+            <div class="bottom-shape d-lg-block d-none">
+                <img src="assets/css/img/banner-shape-14.png" alt="banner">
+            </div>
+            <div class="container">
+
+                <div class="row align-items-center justify-content-between flex-wrap-reverse">
+                    <div class="col-lg-6 rtl">
+                        <div class="banner-video-14 ugeen-home-players-wrap">
+                            <img src="assets/images/banner/ugeen-home-players.png" alt="UGEEN TV">
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="banner-content-14 cl-white">
+                            <h5 class="cate ugeen-hero-kicker">عالم من المتعة بين يديك!</h5>
+                            <h1 class="title ugeen-title-gradient">UGEEN TV</h1>
+                            <p class="ugeen-hero-subtitle">شاهد ما تحب، أينما كنت</p>
+                            <p class="ugeen-hero-desc">استمتع بمشاهدة آلاف القنوات والأفلام والمسلسلات بجودة عالية وبدون تقطيع.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sponsor-slider-wrapper cl-white text-center">
+                    <span class="slider-heading">يمكنك الاستمتاع بجميع الباقات مجانًا
+                    </span>
+                    <div class="sponsor-slider-3 owl-theme owl-carousel ugeen-sponsor-text-logos">
+                        <div class="sponsor-thumb">
+                            <div class="ugeen-sponsor-logo ugeen-logo-sports">
+                                <strong>رياضة</strong>
+                                <small>مباشر</small>
+                            </div>
+                        </div>
+                        <div class="sponsor-thumb">
+                            <div class="ugeen-sponsor-logo ugeen-logo-family">
+                                <strong>أفلام</strong>
+                            </div>
+                        </div>
+                        <div class="sponsor-thumb">
+                            <div class="ugeen-sponsor-logo ugeen-logo-drama">
+                                <strong>دراما</strong>
+                            </div>
+                        </div>
+                        <div class="sponsor-thumb">
+                            <div class="ugeen-sponsor-logo ugeen-logo-ent">
+                                <strong>ترفيه</strong>
+                                <i></i><i></i><i></i>
+                            </div>
+                        </div>
+                        <div class="sponsor-thumb">
+                            <div class="ugeen-sponsor-logo ugeen-logo-news">
+                                <strong>أخبار</strong>
+                                <small>مباشر</small>
+                            </div>
+                        </div>
+                        <div class="sponsor-thumb">
+                            <div class="ugeen-sponsor-logo ugeen-logo-kids">
+                                <strong>أطفال</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--============= Banner Section Ends Here =============-->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WTYH60WJYL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-WTYH60WJYL');
+</script>
+
+        <!--============= Advance Feature Section Starts Here =============-->
+        <section class="advance-feature-section padding-top-2 padding-bottom-2">
+            <div class="container">
+                <div class="advance-feature-item padding-top-2 padding-bottom-2">
+                    <div class="advance-feature-thumb" style="display: flex;">
+                      <img src="assets/images/feature/ugeen-feature-quality.png" alt="جودات متنوعة" class="ugeen-feature-visual" style="width: 92%;margin-right: auto;margin-left: auto;">
+                    </div>
+                    <div class="advance-feature-content">
+                        <div class="section-header left-style mb-olpo">
+                            <h5 class="cate">وداعًا للتقطعات
+                                .</h5>
+                            <h2 class="title">جودات متنوعة
+                                !</h2>
+                            <p>جميع الجودات منوفرة لدينا {4K 2160p-1080p-720p-480p-360p-240p-144p} لذا لا تقلق ، فلن تعاني من انقطاع في المشاهدة بسبب ضعف الانترنت ^^                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="advance-feature-item padding-top-2 padding-bottom-2">
+                    <div class="advance-feature-thumb" style="display: flex;">
+                      <img src="assets/images/feature/ugeen-feature-devices.png" alt="خدماتنا تدعم مختلف الأجهزة" class="ugeen-feature-visual" style="width: 92%;margin-right: auto;margin-left: auto;">
+                    </div>
+                    <div class="advance-feature-content">
+                        <div class="section-header left-style mb-olpo">
+                            <h5 class="cate">شاهد عبر كل الاجهزة
+                            </h5>
+                            <h2 class="title">خدماتنا تدعم مختلف الاجهزة
+                            </h2>
+                            <p>يمكنك الاستفادة من خدماتنا والاستمتاع بالمشاهدة المباشرة على اي جهاز بالعالم يدعم نظام TV - كما ان خدماتنا تتميز بمعدل عمل ثابت يصل الى 99%                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="advance-feature-item padding-top-2 padding-bottom-2">
+                    <div class="advance-feature-thumb" style="display: flex;">
+                      <img src="assets/images/feature/ugeen-feature-anywhere.png" alt="شاهد أينما كنت" class="ugeen-feature-visual" style="width: 92%;margin-right: auto;margin-left: auto;">
+                    </div>
+                    <div class="advance-feature-content">
+                        <div class="section-header left-style mb-olpo">
+                            <h5 class="cate">لا تفوتك مباراة
+                                !</h5>
+                            <h2 class="title">شاهد اينما كنت
+                            </h2>
+                            <p>يمكنك استخدام خدماتنا من أي مكان في هذا العالم. لا توجد قيود جغرافية، يمكنك بدء المشاهدة في أي وقت تريده على مدار الساعة وطوال أيام الأسبوع!                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--============= Advance Feature Section Ends Here =============-->
+
+        <!--============= Pricing Section Starts Here =============-->
+        <section class="pricing-section ugeen-pricing-v6 padding-top oh padding-bottom pb-lg-half bg_img pos-rel" data-background="./assets/images/bg/pricing-bg.jpg" id="pricing">
+            <div class="top-shape d-none d-md-block">
+                <img src="assets/css/img/top-shape.png" alt="css">
+            </div>
+            <div class="bottom-shape d-none d-md-block mw-0">
+                <img src="assets/css/img/bottom-shape.png" alt="css">
+            </div>
+            <div class="ball-2" data-paroller-factor="-0.30" data-paroller-factor-lg="0.60"
+            data-paroller-type="foreground" data-paroller-direction="horizontal">
+                <img src="assets/images/balls/1.png" alt="balls">
+            </div>
+            <div class="ball-3" data-paroller-factor="0.30" data-paroller-factor-lg="-0.30"
+            data-paroller-type="foreground" data-paroller-direction="horizontal">
+                <img src="assets/images/balls/2.png" alt="balls">
+            </div>
+            <div class="ball-4" data-paroller-factor="0.30" data-paroller-factor-lg="-0.30"
+            data-paroller-type="foreground" data-paroller-direction="horizontal">
+                <img src="assets/images/balls/3.png" alt="balls">
+            </div>
+            <div class="ball-5" data-paroller-factor="0.30" data-paroller-factor-lg="-0.30"
+            data-paroller-type="foreground" data-paroller-direction="vertical">
+                <img src="assets/images/balls/4.png" alt="balls">
+            </div>
+            <div class="ball-6" data-paroller-factor="-0.30" data-paroller-factor-lg="0.60"
+            data-paroller-type="foreground" data-paroller-direction="horizontal">
+                <img src="assets/images/balls/5.png" alt="balls">
+            </div>
+            <div class="ball-7" data-paroller-factor="-0.30" data-paroller-factor-lg="0.60"
+            data-paroller-type="foreground" data-paroller-direction="vertical">
+                <img src="assets/images/balls/6.png" alt="balls">
+            </div>
+<center>
+
+<!-- k1 -->
+
+
+
+
+            <div class="container">
+                <div class="section-header cl-white">
+                    <h5 class="cate">الأسعار</h5>
+                    <h2 class="title">خطط مجانية مصممة للجميع</h2>
+                    <p>اختر خطتك المناسبة وابدأ تجربتك مع UGEEN مجاناً</p>
+                </div>
+                <div class="row ugeen-pricing-grid-v6">
+                  <div class="col-md-6">
+                    <div class="pricing-item-2 ugeen-plan-card ugeen-plan-member mx-auto mx-md-4">
+                      <div class="ugeen-plan-top">
+                        <div>
+                          <h5 class="cate">الأعضاء</h5>
+                          <p class="ugeen-plan-kicker">الخيار الأمثل لعشاق التميز</p>
+                        </div>
+                        <div class="ugeen-plan-visual member-media-stage" aria-hidden="true">
+                          <div class="member-devices">
+                            <span class="member-monitor"></span>
+                            <span class="member-tablet"></span>
+                            <span class="member-phone"></span>
+                          </div>
+                          <span class="member-shield"></span>
+                        </div>
+                      </div>
+                      <div class="ugeen-plan-price">
+                        <h2 class="title"><sup>$</sup>0</h2>
+                        <span class="info">مجاناً - الأكثر شعبية</span>
+                      </div>
+                      <ul class="pricing-content-3">
+                          <li>لمدة 24 ساعة</li>
+                          <li>جميع القنوات</li>
+                          <li>صيغ تحميل مختلفة ومتنوعة</li>
+                          <li>جميع الباقات والقنوات</li>
+                          <li>تحكم كامل ببيانات الاكستريم</li>
+                          <li>دعم على مدار الساعة 24/7</li>
+                      </ul>
+                      <div class="trial-button ugeen-member-actions px-auto px-md-4">
+                        <a href="signup.html" class="transparent-button">
+                          حساب جديد 
+                          <i class="flaticon-left ml-xl-2"></i>
+                        </a>
+                        <a href="signin.html" class="transparent-button">
+                          تسجيل الدخول 
+                          <i class="flaticon-left ml-xl-2"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="pricing-item-2 ugeen-plan-card ugeen-plan-visitor mx-auto mx-md-4">
+                      <div class="ugeen-plan-top">
+                        <div>
+                          <h5 class="cate">الزوار</h5>
+                          <p class="ugeen-plan-kicker">تجربة سريعة ومجانية</p>
+                        </div>
+                        <div class="ugeen-plan-visual visitor-media-stage" aria-hidden="true">
+                          <div class="visitor-screen"><span class="visitor-play"></span></div>
+                          <div class="visitor-pass"><strong>FREE</strong><small>ACCESS</small></div>
+                        </div>
+                      </div>
+                      <div class="ugeen-plan-price">
+                        <h2 class="title"><sup>$</sup>0</h2>
+                        <span class="info">مجاناً</span>
+                      </div>
+                      <ul class="pricing-content-3">
+                          <li>لمدة 24 ساعة</li>
+                          <li>قنوات محددة</li>
+                          <li>تحميل عن طريق M3U فقط</li>
+                          <li>باقات محددة</li>
+                          <li>لا يوجد تحكم ببيانات الاكستريم</li>
+                      </ul>
+                      <!-- <a href="#0" class="get-button">اختر خطة<i class="flaticon-left"></i></a> -->
+                      <div class="card-btn ugeen-visitor-form px-auto px-md-4">
+                        <form id="submit_code" autocomplete="off">
+                          <label class="ugeen-field-label" for="code">أدخل كود التفعيل</label>
+                          <input type="text" id="code" class="form-control mb-2" placeholder="أدخل كود التفعيل هنا"
+                            autocomplete="off" minlength="25" maxlength="25" style="font-weight: bold;font-size: 1.1rem;letter-spacing: .3px;" required>
+                          <label class="ugeen-field-label" for="select">اختر الباقة</label>
+                          <select id="select" class="form-control form-select mb-2" style="font-weight: bold;font-size: 1.1rem;letter-spacing: .3px;"></select>
+                          <a href="index.html#0" id="snd" class="get-button" style="display:flex; justify-content: space-between;">
+                            تفــعيل 
+                            <i class="flaticon-left"></i>
+                          </a>
+                        </form>
+                      </div>
+                      <div class="d-none">
+                        <div id='recaptcha' class="g-recaptcha d-none" data-sitekey="6Lc5Z0kuAAAAAKhiieDcVNRGD2lRLprudOfP4OZN" data-callback="onSubmit" data-size="invisible"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </section>
+        <!--============= Pricing Section Ends Here =============-->
+
+
+<!-- k1 -->
+
+
+
+
+        <!--============= Faq Section Starts Here =============-->
+        <section class="faq-section ugeen-modern-faq padding-top">
+            <div class="container">
+                <div class="ugeen-faq-head">
+                    <span class="ugeen-faq-kicker">FAQ</span>
+                    <h2 class="ugeen-faq-title">أسئلة شائعة</h2>
+                    <p class="ugeen-faq-subtitle">إجابات سريعة على أكثر الأسئلة التي يحتاجها مستخدمو UGEEN TV.</p>
+                </div>
+
+                <div class="ugeen-faq-grid">
+                    <details class="ugeen-faq-card" open>
+                        <summary>
+                            <span class="ugeen-faq-icon"><i class="fas fa-tv"></i></span>
+                            <span>ما هي خدمة UGEEN TV؟</span>
+                            <span class="ugeen-faq-plus"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <div class="ugeen-faq-answer">
+                            UGEEN TV خدمة مشاهدة عبر الإنترنت تمنحك تجربة بث سهلة بدون صحن لاقط، اعتمادًا على بروتوكول TV.
+                        </div>
+                    </details>
+
+                    <details class="ugeen-faq-card">
+                        <summary>
+                            <span class="ugeen-faq-icon"><i class="fab fa-android"></i></span>
+                            <span>ما هو أفضل خيار للمشاهدة عبر Android؟</span>
+                            <span class="ugeen-faq-plus"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <div class="ugeen-faq-answer">
+                            ننصح بتحميل تطبيق UGEEN TV لأجهزة أندرويد للحصول على تجربة مشاهدة مباشرة وسهلة. <a href="https://t.me/UGEENIPTV">انقر هنا وحمله الآن</a>.
+                        </div>
+                    </details>
+
+                    <details class="ugeen-faq-card">
+                        <summary>
+                            <span class="ugeen-faq-icon"><i class="fas fa-tachometer-alt"></i></span>
+                            <span>أعاني من تقطعات مستمرة، ما الحل؟</span>
+                            <span class="ugeen-faq-plus"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <div class="ugeen-faq-answer">
+                            تأكد أولًا من سرعة الإنترنت عبر SPEEDTEST. إذا كانت السرعة جيدة، جرّب إعادة تشغيل الراوتر للحصول على اتصال أكثر استقرارًا.
+                        </div>
+                    </details>
+
+                    <details class="ugeen-faq-card">
+                        <summary>
+                            <span class="ugeen-faq-icon"><i class="fas fa-rocket"></i></span>
+                            <span>هل التشغيل يتطلب سرعة عالية؟</span>
+                            <span class="ugeen-faq-plus"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <div class="ugeen-faq-answer">
+                            لا، لأن الجودات المتنوعة تساعدك على المشاهدة حسب سرعة الإنترنت، لكن الأفضل وجود اتصال مستقر لتجربة أنعم.
+                        </div>
+                    </details>
+
+                    <details class="ugeen-faq-card">
+                        <summary>
+                            <span class="ugeen-faq-icon"><i class="fas fa-shield-alt"></i></span>
+                            <span>بماذا يتميز تطبيق UGEEN TV عن التطبيقات المعتادة؟</span>
+                            <span class="ugeen-faq-plus"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <div class="ugeen-faq-answer">
+                            يتميز بتجربة مشاهدة أبسط، أقسام متنوعة، جودات متعددة، وميزة اختيار الجودة المناسبة خلال الأحداث المهمة.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!--============= Faq Section Ends Here =============-->
+
+        <!--============= Trial Section Starts Here =============-->
+        <section class="trial-section ugeen-modern-trial padding-bottom padding-top">
+            <div class="container">
+                <div class="ugeen-cta-wrapper">
+                    <div class="ugeen-cta-content cl-white">
+                        <span class="ugeen-cta-kicker">ابدأ الآن</span>
+                        <h3 class="ugeen-cta-title">حان وقت <span>الاستمتاع بالمشاهدة!</span></h3>
+                        <p class="ugeen-cta-desc">
+                            قم بالحصول على اشتراكك المجاني الان واستمتع بعالم من الترفيه.
+                        </p>
+                    </div>
+                    <div class="ugeen-cta-actions">
+                        <div class="trial-button">
+                            <a href="signup.html" class="transparent-button">حساب جديد <i class="flaticon-left ml-xl-2"></i></a>
+                            <a href="signin.html" class="transparent-button">تسجيل الدخول <i class="flaticon-left ml-xl-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--============= Trial Section Ends Here =============-->
+
+
+        <!--============= Footer Section Starts Here =============-->
+        <footer class="footer-section ugeen-footer-modern">
+            <div class="container">
+                <div class="ugeen-footer-panel">
+                    <div class="ugeen-footer-main">
+                        <div class="ugeen-footer-brand">
+                            <a href="index.html" class="ugeen-footer-logo" aria-label="UGEEN TV">
+                                <span class="ugeen-footer-mark" aria-hidden="true"></span>
+                                <span>UGEEN</span>
+                            </a>
+                            <p class="ugeen-footer-text">منصة متكاملة لمشاهدة أحدث الأفلام والمسلسلات بجودة عالية وتجربة فريدة لك.</p>
+                        </div>
+                        <div class="ugeen-footer-center">
+                            <ul class="ugeen-footer-links">
+                                <li><a href="index.html"><i class="fas fa-home"></i><span>الرئيسية</span></a></li>
+                                <li><a href="aboutus.html"><i class="fas fa-globe"></i><span>من نحن</span></a></li>
+                                <li><a href="contact.html"><i class="fas fa-headset"></i><span>إتصل بنا</span></a></li>
+                                <li><a href="privacy.html"><i class="fas fa-shield-alt"></i><span>سياسة الخصوصية</span></a></li>
+                            </ul>
+                            <ul class="ugeen-footer-social">
+                                <li class="twitter"><a href="index.html#0" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                                <li class="facebook"><a href="index.html#0" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                <li class="instagram"><a href="index.html#0" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                                <li class="youtube"><a href="index.html#0" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="ugeen-footer-copy">
+                        <p>جميع الحقوق محفوظة 2025 © <a href="index.html#0">UGEEN TV</a></p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+
+
+        
+        <!--============= Footer Section Ends Here =============-->
+    </div>
+    <script src="assets/js/minified.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script src="plugins/jquery/jquery.min.js"></script>
+  <script src="plugins/bootstrap-4.3.1/js/bootstrap.bundle.js"></script>
+  <script src="js/socket.io.min.js"></script>
+  <script src="assets/js/moment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootbox.js/5.4.0/bootbox.min.js"></script>
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script>
+    function onSubmit(token) {
+      $('#recaptcha').val(token)
+      $('#submit_code').submit()
+    }
+
+    function validate(event) {
+      event.preventDefault()
+      grecaptcha.execute()
+    }
+
+    function onload() {
+      var element = document.getElementById('snd')
+      element.onclick = validate
+    }
+
+    onload()
+  </script>
+  <script src="js/generator.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-auth.js"></script>
+<script>
+(function(){
+  function showMaintenance(message){
+    var banner = document.getElementById('site-maintenance-banner');
+    var text = document.getElementById('site-maintenance-text');
+    if(text && message) text.textContent = message;
+    if(banner) banner.style.display = 'flex';
+  }
+  fetch('https://ugeen.live/api/v1/admin/public')
+    .then(function(r){ return r.json(); })
+    .then(function(data){ if(data && data.MAINTENANCE_MODE === 'on'){ showMaintenance(data.MAINTENANCE_MESSAGE); }})
+    .catch(function(){});
+})();
+</script>
+
+</body>
+</html>
